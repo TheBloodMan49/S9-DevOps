@@ -111,3 +111,13 @@
 - [ ] La flèche bas déplace la case libre vers le bas.
 - [ ] La flèche gauche déplace la case libre vers la gauche.
 - [ ] La flèche droite déplace la case libre vers la droite.
+- 
+## #11
+
+**En tant que** joueur, \
+**je** veux passer un bon moment \
+**afin** de ne pas m'exploser les yeux.
+
+### Acceptance criteria
+
+- [ ] Ne pas utiliser Comic Sans MS
