@@ -116,8 +116,10 @@
 
 **En tant que** joueur, \
 **je** veux passer un bon moment \
-**afin** de ne pas m'exploser les yeux.
+**afin** de ne pas abîmer mes yeux.
 
 ### Acceptance criteria
 
-- [ ] Ne pas utiliser Comic Sans MS
+- [ ] Ne pas utiliser la police BodoAmat
+- [ ] Utiliser une police libre
+- [ ] Utiliser une police agréable à lire
