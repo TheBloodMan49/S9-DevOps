@@ -28,4 +28,3 @@ build-front:
     paths:
       - frontend/dist/frontend/
     expire_in: 1 hour
-
