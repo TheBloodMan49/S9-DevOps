@@ -1,0 +1,44 @@
+@startuml
+
+package Components {
+
+  class BoardView
+  
+  class Cell
+  
+  class Grid
+
+BoardView "1" o-- "1" Grid
+Grid "1" o-- "16" Cell
+}
+
+package Services {
+
+  class GameService {
+    + currentScore: int
+    + newGame() : void
+  }
+  
+  class ToutLeRESTService {
+    + playerName: string
+    + possibleBoards: Board[]
+  }
+
+GameService "1" o-- "1" ToutLeRESTService: currentGame
+}
+
+package Model {
+  
+  class BoardState {
+    - currentState: cell[16]
+  }
+  
+  class Player {
+    - playerName: string
+  }
+  
+}
+
+GameService "1" o-- "1" BoardView
+
+@enduml
