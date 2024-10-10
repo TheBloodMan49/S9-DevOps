@@ -1,0 +1,72 @@
+@startuml
+!theme vibrant
+
+package Components {
+
+  class BoardView
+
+  class Cell
+
+  class Grid
+
+  class ScoreView
+
+  class LeaderboardView
+
+BoardView "1" o-- "1" LeaderboardView
+BoardView "1" o-- "1" ScoreView
+BoardView "1" o-- "1" Grid
+Grid "1" o-- "16" Cell
+}
+
+package Services {
+
+  class GameService {
+    - game: Game
+  }
+
+  class StateService {
+    + playerName: string
+    + possibleBoards: Map<int, Board>
+    + leaderboards: Map<int, Leaderboard>
+  }
+
+  class RestService {
+  }
+
+GameService "1" o-- "1" StateService: currentGame
+RestService "1" -- "1" StateService
+RestService "1" -- "1" GameService
+}
+
+package Model {
+
+  class BoardState {
+    - currentState: cell[16]
+  }
+
+  class Player {
+    - playerName: string
+  }
+
+  class Leaderboard {
+    - leaderboard: string[5]
+  }
+
+  class Game {
+    + currentScore: int
+    + newGame() : void
+  }
+}
+
+GameService "1" o-- "1" BoardView
+
+GameService "1" o-- "1" Game
+
+StateService "1" o-- "1" Player
+
+StateService "1" o-- "1" BoardState
+
+StateService "1" o-- "*" Leaderboard
+
+@enduml
