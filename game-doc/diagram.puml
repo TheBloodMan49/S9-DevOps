@@ -1,4 +1,4 @@
-@startuml
+    @startuml
 !theme vibrant
 
 package Components {
@@ -13,8 +13,11 @@ package Components {
 
   class LeaderboardView
 
+  class TreeHistoryView
+
 BoardView "1" o-- "1" LeaderboardView
 BoardView "1" o-- "1" ScoreView
+BoardView "1" o-- "1" TreeHistoryView
 BoardView "1" o-- "1" Grid
 Grid "1" o-- "16" Cell
 }
@@ -22,7 +25,6 @@ Grid "1" o-- "16" Cell
 package Services {
 
   class GameService {
-    - game: Game
   }
 
   class StateService {
@@ -42,7 +44,7 @@ RestService "1" -- "1" GameService
 package Model {
 
   class BoardState {
-    - currentState: cell[16]
+    - currentState: Cell[16]
   }
 
   class Player {
@@ -57,16 +59,28 @@ package Model {
     + currentScore: int
     + newGame() : void
   }
+
+  class TreeHistory {
+    + replaceRoot() : void
+  }
+
+  class TreeNode {
+  }
+
+  TreeHistory o-- "1" TreeNode : root
+  TreeNode o-- "*" TreeNode : children
 }
 
 GameService "1" o-- "1" BoardView
 
-GameService "1" o-- "1" Game
+GameService "1" o-- "1" Game : game
 
 StateService "1" o-- "1" Player
 
 StateService "1" o-- "1" BoardState
 
 StateService "1" o-- "*" Leaderboard
+
+TreeHistoryView "1" o-- "1" TreeHistory
 
 @enduml
