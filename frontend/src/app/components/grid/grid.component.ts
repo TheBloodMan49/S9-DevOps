@@ -9,7 +9,7 @@ import { CellComponent } from '../cell/cell.component';
   styleUrl: './grid.component.css'
 })
 export class GridComponent {
-  protected readonly cells: string[];
+  protected readonly cells: Array<string>;
   public constructor() {
     this.cells = new Array<string>(16);
     for (let i = 0; i < this.cells.length; i++) {
