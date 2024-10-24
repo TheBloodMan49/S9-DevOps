@@ -1,0 +1,49 @@
+@startuml
+
+!theme vibrant
+
+package Services {
+
+    class RestService {}
+
+}
+
+package Back-end {
+
+    package DTO {
+
+        class Predefined_grid {
+            - startingGrid: String[16]
+        }
+
+        class Leaderboard {
+            - scores: Record_Score[5]
+        }
+
+        class Board {
+            - boardId: int
+        }
+    }
+
+    class Record_Score {
+        - score: int
+        - player: String
+    }
+
+    class RestController {}
+
+    class RestServices {}
+
+    class LeaderboardModel {
+        - leaderboards: Map<int, List<Record_Score>>
+    }
+
+    class DataStorage {}
+}
+
+RestService "1" -- "1" RestController
+DataStorage "1" -- "1" RestServices
+RestServices "1" -- "1" RestController
+RestServices "1" -- "1" LeaderboardModel
+
+@enduml
