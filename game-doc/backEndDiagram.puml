@@ -1,0 +1,68 @@
+@startuml
+
+!theme vibrant
+
+package Services {
+
+    class RestService {}
+
+}
+
+package Back-end {
+
+    package Models {
+
+        class PredefinedGrid {
+            - boardId: int
+            - startingGrid: String[16]
+        }
+
+        class Leaderboard {
+            - boardId: int
+            - scores: RecordScore[5]
+        }
+
+        class RecordScore {
+            - uuid: int
+            - score: int
+            - player: String
+        }
+    }
+
+    package Controller {
+        class RestController {
+            + postScore(int boardId, RecordScore score) : RecordScore
+            + getLeaderboard(int boardId) : Leaderboard
+            + getPredefinedGrids() : PredefinedGrid[]
+        }
+    }
+
+    package Services {
+        class RestServices {
+                + addScore(int boardId, RecordScore score) : RecordScore
+                + getLeaderboard(int boardId) : Leaderboard
+                + getPredefinedGrids() : PredefinedGrid[]
+            }
+    }
+
+    package CrudRepositories {
+        class LeaderboardRepository {
+
+        }
+
+        class PredefinedGridsRepository {
+
+        }
+    }
+
+}
+
+RestService "1" o-- "1" RestController
+RestServices "1" --o "1" RestController
+RestServices "1" o-- "1" LeaderboardRepository
+RestServices "1" o-- "1" PredefinedGridsRepository
+LeaderboardRepository "1" o-- "n" Leaderboard
+Leaderboard "n" o-- "5" RecordScore
+PredefinedGridsRepository "1" o-- "n" PredefinedGrid
+
+@enduml

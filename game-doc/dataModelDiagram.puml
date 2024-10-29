@@ -1,4 +1,4 @@
-    @startuml
+@startuml
 !theme vibrant
 
 package Components {
