@@ -23,14 +23,15 @@ package Back-end {
         }
 
         class RecordScore {
-                - score: int
-                - player: String
+            - uuid: int
+            - score: int
+            - player: String
         }
     }
 
     package Controller {
         class RestController {
-            + postScore(int boardId, score RecordScore) : RecordScore
+            + postScore(int boardId, RecordScore score) : RecordScore
             + getLeaderboard(int boardId) : Leaderboard
             + getPredefinedGrids() : PredefinedGrid[]
         }
@@ -38,7 +39,7 @@ package Back-end {
 
     package Services {
         class RestServices {
-                + addScore(int boardId, score RecordScore) : RecordScore
+                + addScore(int boardId, RecordScore score) : RecordScore
                 + getLeaderboard(int boardId) : Leaderboard
                 + getPredefinedGrids() : PredefinedGrid[]
             }
