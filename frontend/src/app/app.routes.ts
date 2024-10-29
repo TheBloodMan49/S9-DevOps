@@ -6,4 +6,8 @@ export const routes: Routes = [
     path: 'board',
     component: BoardViewComponent,
   },
+  {
+    path: '**',
+    redirectTo: '/board',
+  }
 ];
