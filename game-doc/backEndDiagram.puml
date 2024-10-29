@@ -10,40 +10,58 @@ package Services {
 
 package Back-end {
 
-    package DTO {
+    package Models {
 
-        class Predefined_grid {
+        class PredefinedGrid {
+            - boardId: int
             - startingGrid: String[16]
         }
 
         class Leaderboard {
-            - scores: Record_Score[5]
-        }
-
-        class Board {
             - boardId: int
+            - scores: RecordScore[5]
+        }
+
+        class RecordScore {
+                - score: int
+                - player: String
         }
     }
 
-    class Record_Score {
-        - score: int
-        - player: String
+    package Controller {
+        class RestController {
+            + postScore(int boardId, score RecordScore) : RecordScore
+            + getLeaderboard(int boardId) : Leaderboard
+            + getPredefinedGrids() : PredefinedGrid[]
+        }
     }
 
-    class RestController {}
-
-    class RestServices {}
-
-    class LeaderboardModel {
-        - leaderboards: Map<int, List<Record_Score>>
+    package Services {
+        class RestServices {
+                + addScore(int boardId, score RecordScore) : RecordScore
+                + getLeaderboard(int boardId) : Leaderboard
+                + getPredefinedGrids() : PredefinedGrid[]
+            }
     }
 
-    class DataStorage {}
+    package CrudRepositories {
+        class LeaderboardRepository {
+
+        }
+
+        class PredefinedGridsRepository {
+
+        }
+    }
+
 }
 
-RestService "1" -- "1" RestController
-DataStorage "1" -- "1" RestServices
-RestServices "1" -- "1" RestController
-RestServices "1" -- "1" LeaderboardModel
+RestService "1" o-- "1" RestController
+RestServices "1" --o "1" RestController
+RestServices "1" o-- "1" LeaderboardRepository
+RestServices "1" o-- "1" PredefinedGridsRepository
+LeaderboardRepository "1" o-- "n" Leaderboard
+Leaderboard "n" o-- "5" RecordScore
+PredefinedGridsRepository "1" o-- "n" PredefinedGrid
 
 @enduml
