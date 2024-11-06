@@ -17,4 +17,8 @@ export class StateService {
   public setBoard(state: BoardState): void {
     this.currentState = state;
   }
+
+  public getBoard(): BoardState {
+    return this.currentState;
+  }
 }

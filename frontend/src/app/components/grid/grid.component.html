@@ -1,5 +1,8 @@
-<div class="grid-hero">
-@for(image of cells; track image) {
-  <app-cell [image]="image"></app-cell>
-}
+<div id="hero">
+  <div id="grid-container">
+    @for(image of getCellsAsList(); track image) {
+      <app-cell [image]="image"></app-cell>
+    }
+  </div>
+
 </div>

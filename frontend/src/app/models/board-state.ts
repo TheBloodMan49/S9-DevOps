@@ -4,4 +4,8 @@ export class BoardState {
   public constructor(cells: Array<string>) {
     this.cells = cells;
   }
+
+  public getCells(): Array<string> {
+    return this.cells;
+  }
 }
