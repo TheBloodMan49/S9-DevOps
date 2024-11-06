@@ -5,4 +5,6 @@ import org.springframework.stereotype.Repository;
 import org.springframework.data.repository.CrudRepository;
 
 @Repository
-public interface PredefinedGridsRepository extends CrudRepository<PredefinedGrid, Integer> {}
+public interface PredefinedGridsRepository extends CrudRepository<PredefinedGrid, Integer> {
+
+}

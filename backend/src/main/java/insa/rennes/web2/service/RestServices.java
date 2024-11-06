@@ -14,7 +14,7 @@ public class RestServices {
     @Autowired
     private LeaderboardRepository leaderboardRepository;
 
-    public RecordScore addScore(final int boardId, final RecordScore score){
+    public RecordScore addScore(final int boardId, final RecordScore score) {
         //TODO
         return null;
     }

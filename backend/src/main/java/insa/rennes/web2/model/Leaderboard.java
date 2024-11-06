@@ -17,7 +17,7 @@ public class Leaderboard {
     @OneToMany
     private List<RecordScore> scores;
 
-    public Leaderboard (int boardId) {
+    public Leaderboard(int boardId) {
         this.boardId = boardId;
     }
 }
