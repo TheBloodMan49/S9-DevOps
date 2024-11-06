@@ -26,6 +26,6 @@ public class RestServices {
 
     public PredefinedGrid[] getPredefinedGrids() {
         //TODO
-        return new PredefinedGrid[]{};
+        return new PredefinedGrid[]{ };
     }
 }
