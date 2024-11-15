@@ -1,6 +1,4 @@
 import { Injectable } from '@angular/core';
-import {GameService} from "./game.service";
-import {RestService} from "./rest.service";
 import {Player} from "../models/player";
 import {Leaderboard} from "../models/leaderboard";
 import {BoardState} from "../models/board-state";
@@ -9,7 +7,7 @@ import {BoardState} from "../models/board-state";
   providedIn: 'root'
 })
 export class StateService {
-  private readonly player: Player;
+  private player: Player;
   private readonly leaderboard: Leaderboard;
   private currentState: BoardState;
 
@@ -20,5 +18,13 @@ export class StateService {
 
   public getBoard(): BoardState {
     return this.currentState;
+  }
+
+  public setPlayerName(name: string): void {
+    this.player = new Player(name);
+  }
+
+  public getPlayer(): Player {
+    return this.player;
   }
 }

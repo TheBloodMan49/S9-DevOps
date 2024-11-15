@@ -14,17 +14,7 @@ export class GridComponent {
   @Input() public cells: BoardState;
   @Input() public inactive = false;
   public constructor(private readonly stateService: StateService) {
-    const grid = new Array<string>;
-    for (let i = 0; i < 16; i++) {
-      if(i % 2 === 0) {
-      grid[i] = 'dev/npm.webp';
-      } else {
-      grid[i] = 'dev/ts.webp';
-      }
-    }
-    const state = new BoardState(grid);
-    stateService.setBoard(state);
-    this.cells = state;
+    this.cells = this.stateService.getBoard();
   }
 
   protected getCellsAsList(): Array<string> {

@@ -10,8 +10,13 @@
 
 #leaderboard {
   aspect-ratio: auto;
-  width: 30%;
+  width: 10%;
   background: gray;
-  padding: 2em;
+  padding: 1em;
   border-radius: 50%;
+}
+
+#leaderboard img {
+  width: 100%;
+  height: auto;
 }
