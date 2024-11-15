@@ -18,6 +18,8 @@ public class PredefinedGrid {
     @GeneratedValue
     private int boardId;
 
+    private String name;
+
     @ElementCollection
     private List<String> startingGrid;
     @OneToMany
