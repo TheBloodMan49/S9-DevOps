@@ -1,6 +1,12 @@
-.grid-hero {
+#hero {
+  display:flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#grid-container {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   justify-content: center;
-  width: 30%;
+  width: 70%;
 }

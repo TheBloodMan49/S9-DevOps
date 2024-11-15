@@ -1,0 +1,20 @@
+#hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1em;
+}
+
+#hero * {
+  display: flex;
+  justify-content: center;
+}
+
+#playername-cont {
+  flex-direction: column;
+}
+
+#playername-cont label {
+  font-size: x-large;
+}

@@ -1,0 +1,16 @@
+<div id="hero">
+  <div id="playername-cont">
+    <label for="playername">Player name:</label>
+    <input id="playername" type="text" [(ngModel)]="playerName" placeholder="Player name" />
+  </div>
+  <div id="boards-cont">
+    @for(board of possibleBoards; track board) {
+      <button (click)="selectBoard(board)">
+        {{board.getName()}}
+      </button>
+      <script>
+        console.log("Boucle");
+      </script>
+    }
+  </div>
+</div>

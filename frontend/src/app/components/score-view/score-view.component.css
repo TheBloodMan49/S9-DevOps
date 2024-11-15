@@ -1,0 +1,22 @@
+
+
+#hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2em;
+}
+
+#leaderboard {
+  aspect-ratio: auto;
+  width: 10%;
+  background: gray;
+  padding: 1em;
+  border-radius: 50%;
+}
+
+#leaderboard img {
+  width: 100%;
+  height: auto;
+}
