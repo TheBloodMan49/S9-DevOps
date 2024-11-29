@@ -40,7 +40,6 @@ public class RestServices {
     }
 
     public PredefinedGrid[] getPredefinedGrids() {
-        gridsRepository.findAll();
         List<PredefinedGrid> gridList = new ArrayList<>();
         gridsRepository.findAll().forEach(gridList::add);
         return gridList.toArray(new PredefinedGrid[0]);
