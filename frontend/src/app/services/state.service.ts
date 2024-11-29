@@ -27,4 +27,8 @@ export class StateService {
   public getPlayer(): Player {
     return this.player;
   }
+
+  public move(index: number): void {
+    this.currentState.move(index);
+  }
 }

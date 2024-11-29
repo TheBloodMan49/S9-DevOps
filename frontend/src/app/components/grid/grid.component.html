@@ -1,7 +1,7 @@
 <div id="hero">
   <div id="grid-container">
-    @for(image of getCellsAsList(); track image) {
-      <app-cell [image]="image"></app-cell>
+    @for(elem of getCellsAsList(); track elem.index) {
+      <app-cell [image]="elem.cell" (click)="cellClicked(elem.index)" (keydown.enter)="cellClicked(elem.index)"></app-cell>
     }
   </div>
 

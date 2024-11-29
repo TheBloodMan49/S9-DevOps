@@ -18,7 +18,7 @@ export class RestService {
         grid[i] = 'dev/ts.webp';
       }
     }
-    const state = new BoardState(grid, "Board 1");
+    const state = new BoardState(grid, "Web dev");
     return [state]; // TODO
   }
 }
