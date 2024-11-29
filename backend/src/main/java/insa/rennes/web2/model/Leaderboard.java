@@ -1,5 +1,6 @@
 package insa.rennes.web2.model;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
@@ -14,7 +15,7 @@ import java.util.List;
 public class Leaderboard {
     @Id
     private int boardId;
-    @OneToMany
+    @OneToMany(cascade = CascadeType.ALL)
     private List<RecordScore> scores;
 
     public Leaderboard(int boardId) {

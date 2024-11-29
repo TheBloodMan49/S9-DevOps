@@ -1,10 +1,10 @@
 package insa.rennes.web2.model;
 
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -15,13 +15,17 @@ import java.util.List;
 @Entity
 public class PredefinedGrid {
     @Id
-    @GeneratedValue
     private int boardId;
 
     private String name;
 
     @ElementCollection
     private List<String> startingGrid;
-    @OneToMany
+    @OneToMany(cascade = CascadeType.ALL)
     private List<PredefinedMotif> motifs;
+
+    public PredefinedGrid(int boardId, String name) {
+        this.boardId = boardId;
+        this.name = name;
+    }
 }
