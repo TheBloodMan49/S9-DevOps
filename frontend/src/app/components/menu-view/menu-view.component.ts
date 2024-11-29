@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
-import {FormsModule} from "@angular/forms";
-import {BoardState} from "../../models/board-state";
-import {GameService} from "../../services/game.service";
-import {Router} from "@angular/router";
+import { FormsModule } from "@angular/forms";
+import { BoardState } from "../../models/board-state";
+import { GameService } from "../../services/game.service";
+import { Router } from "@angular/router";
 
 @Component({
   selector: 'app-menu-view',
@@ -19,11 +19,18 @@ export class MenuViewComponent {
 
   public constructor(private readonly gameService: GameService, private readonly router: Router) {
     this.playerName = 'Player 1';
-    this.possibleBoards = this.getPossibleBoards();
+    this.possibleBoards = [];
+    this.initializePossibleBoards();
   }
 
-  public getPossibleBoards(): Array<BoardState> {
-    return this.gameService.getRestService().getPossibleBoards();
+  private async initializePossibleBoards(): Promise<void> {
+    this.possibleBoards = await this.getPossibleBoards();
+    console.log(this.possibleBoards);
+  }
+
+  public async getPossibleBoards(): Promise<Array<BoardState>> {
+    // Get the possible boards from the game service (Promise) and wait for it to resolve
+    return await this.gameService.getRestService().getPossibleBoards();
   }
 
   public async selectBoard(board: BoardState): Promise<void> {
