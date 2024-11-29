@@ -58,7 +58,7 @@ public class Web2Application {
 
 		this.gridsRepository.save(predefinedGrid1);
 
-		PredefinedGrid predefinedGrid2 = new PredefinedGrid(2, "");
+		PredefinedGrid predefinedGrid2 = new PredefinedGrid(2, "litteralementletpdeweb");
 		this.leaderboardRepository.save(new Leaderboard(2));
 
 		List<String> startingGrid2 = new ArrayList<>();
