@@ -29,8 +29,12 @@ public class RestController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         }
         else {
-            service.addScore(boardId, score);
-            return score;
+            RecordScore scoreLeaderboard = service.addScore(boardId, score);
+            if (scoreLeaderboard == null) {
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+            } else {
+                return score;
+            }
         }
     }
 

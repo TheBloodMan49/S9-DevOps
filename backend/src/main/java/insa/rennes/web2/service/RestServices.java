@@ -2,12 +2,12 @@ package insa.rennes.web2.service;
 
 import insa.rennes.web2.model.Leaderboard;
 import insa.rennes.web2.model.PredefinedGrid;
-import insa.rennes.web2.model.PredefinedMotif;
 import insa.rennes.web2.model.RecordScore;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
@@ -20,8 +20,16 @@ public class RestServices {
     private LeaderboardRepository leaderboardRepository;
 
     public RecordScore addScore(final int boardId, final RecordScore score) {
-        //TODO
-        return null;
+        Optional<Leaderboard> leaderboardOpt = this.leaderboardRepository.findById(boardId);
+        if (leaderboardOpt.isEmpty()) return null;
+        Leaderboard leaderboard = leaderboardOpt.get();
+        List<RecordScore> scores = leaderboard.getScores();
+        scores.add(score);
+        scores.sort(Comparator.comparingInt(RecordScore::getScore));
+        scores.removeLast();
+        leaderboard.setScores(scores);
+        this.leaderboardRepository.save(leaderboard);
+        return score;
     }
 
     public Leaderboard getLeaderboard(final int boardId) {
