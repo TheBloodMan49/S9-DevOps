@@ -21,7 +21,9 @@ public class RestServices {
 
     public RecordScore addScore(final int boardId, final RecordScore score) {
         Optional<Leaderboard> leaderboardOpt = this.leaderboardRepository.findById(boardId);
-        if (leaderboardOpt.isEmpty()) return null;
+        if (leaderboardOpt.isEmpty()) {
+            return null;
+        }
         Leaderboard leaderboard = leaderboardOpt.get();
         List<RecordScore> scores = leaderboard.getScores();
         scores.add(score);
@@ -37,7 +39,8 @@ public class RestServices {
         return leaderboard.orElse(null);
     }
 
-    public PredefinedGrid[] getPredefinedGrids() {gridsRepository.findAll();
+    public PredefinedGrid[] getPredefinedGrids() {
+        gridsRepository.findAll();
         List<PredefinedGrid> gridList = new ArrayList<>();
         gridsRepository.findAll().forEach(gridList::add);
         return gridList.toArray(new PredefinedGrid[0]);

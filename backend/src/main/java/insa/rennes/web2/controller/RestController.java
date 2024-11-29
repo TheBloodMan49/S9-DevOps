@@ -27,8 +27,7 @@ public class RestController {
     public RecordScore postScore(@PathVariable("boardId") Integer boardId, @RequestBody RecordScore score) {
         if (boardId < 0) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
-        }
-        else {
+        } else {
             RecordScore scoreLeaderboard = service.addScore(boardId, score);
             if (scoreLeaderboard == null) {
                 throw new ResponseStatusException(HttpStatus.NOT_FOUND);
