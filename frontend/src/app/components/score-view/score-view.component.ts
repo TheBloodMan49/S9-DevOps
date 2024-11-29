@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import {StateService} from "../../services/state.service";
 
 @Component({
   selector: 'app-score-view',
@@ -11,8 +12,8 @@ export class ScoreViewComponent {
   protected score: number;
   protected playerName: string;
 
-  public constructor() {
+  public constructor(private readonly stateService: StateService) {
     this.score = 0;
-    this.playerName = 'Player 1';
+    this.playerName = this.stateService.getPlayer().getName();
   }
 }
