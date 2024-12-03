@@ -4,13 +4,15 @@
     <input id="playername" type="text" [(ngModel)]="playerName" placeholder="Player name" />
   </div>
   <div id="boards-cont">
-    @for(board of possibleBoards; track board) {
-      <button (click)="selectBoard(board)">
-        {{board.getName()}}
-      </button>
-      <script>
-        console.log("Boucle");
-      </script>
+    @if(possibleBoards().length === 0) {
+      <p>No boards available</p>
+    }
+    @else {
+      @for(board of possibleBoards(); track $index) {
+        <button (click)="selectBoard(board)">
+          {{board.getName()}}
+        </button>
+      }
     }
   </div>
 </div>

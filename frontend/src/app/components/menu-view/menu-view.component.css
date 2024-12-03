@@ -18,3 +18,8 @@
 #playername-cont label {
   font-size: x-large;
 }
+
+#boards-cont {
+  flex-direction: column;
+  gap: 1em;
+}
