@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import {BoardState} from "../models/board-state";
 import {HttpClient} from "@angular/common/http";
-import {firstValueFrom, map, Observable} from "rxjs";
+import {firstValueFrom, map} from "rxjs";
 
 interface BoardResponse {
   startingGrid: Array<string>;
@@ -14,10 +14,10 @@ interface BoardResponse {
 })
 export class RestService {
 
-  public constructor(private http: HttpClient) {
+  public constructor(private readonly http: HttpClient) {
   }
 
-  public getPossibleBoards(): Promise<Array<BoardState>> {
+  public async getPossibleBoards(): Promise<Array<BoardState>> {
 
     return firstValueFrom(this.http.get('/api/grids').pipe(map((ans: unknown) => {
       if (Array.isArray(ans)) {

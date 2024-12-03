@@ -1,7 +1,7 @@
 export class BoardState {
   private cells: Array<string>;
   private readonly name: string;
-  private readonly boardId: number;
+  public readonly boardId: number;
 
   public constructor(cells: Array<string>, name?: string, boardId?: number) {
     this.cells = cells;
