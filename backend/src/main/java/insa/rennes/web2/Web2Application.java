@@ -3,6 +3,7 @@ package insa.rennes.web2;
 import insa.rennes.web2.model.Leaderboard;
 import insa.rennes.web2.model.PredefinedGrid;
 import insa.rennes.web2.model.PredefinedMotif;
+import insa.rennes.web2.model.RecordScore;
 import insa.rennes.web2.service.LeaderboardRepository;
 import insa.rennes.web2.service.PredefinedGridsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,7 +32,22 @@ public class Web2Application {
 	@EventListener(ApplicationReadyEvent.class)
 	public void doSomethingAfterStartup() {
 		PredefinedGrid predefinedGrid1 = new PredefinedGrid(1, "WebDev");
-		this.leaderboardRepository.save(new Leaderboard(1));
+
+		Leaderboard leaderboardGrid1 = new Leaderboard(1);
+		RecordScore score1 = new RecordScore();
+		score1.setUuid(666);
+		score1.setScore(25);
+		score1.setPlayer("TheBloodMan");
+		RecordScore score2 = new RecordScore();
+		score2.setUuid(999);
+		score2.setScore(37);
+		score2.setPlayer("Deleranax");
+		List<RecordScore> scores = new ArrayList<>();
+		scores.add(score1);
+		scores.add(score2);
+		leaderboardGrid1.setScores(scores);
+
+		this.leaderboardRepository.save(leaderboardGrid1);
 
 		List<String> startingGrid1 = new ArrayList<>();
 		startingGrid1.add(FOLDER + "angular.webp");
