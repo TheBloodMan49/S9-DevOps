@@ -6,6 +6,7 @@ export class BoardState {
   public constructor(cells: Array<string>, name?: string, boardId?: number) {
     this.cells = cells;
     this.name = name ?? 'Board';
+    this.boardId = boardId ?? -1;
   }
 
   public getCells(): Array<string> {
@@ -16,7 +17,7 @@ export class BoardState {
     return this.name;
   }
 
-  private canMove(index1: number, index2: number) {
+  private canMove(index1: number, index2: number): boolean {
     // Move the cells if they are on the same line or same column
     return index1 % 4 === index2 % 4 || Math.floor(index1 / 4) === Math.floor(index2 / 4);
   }
