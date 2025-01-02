@@ -1,7 +1,9 @@
-import { Component } from '@angular/core';
+import {Component, WritableSignal, OnInit, signal} from '@angular/core';
 import {MatDialogActions, MatDialogContent, MatDialogTitle} from "@angular/material/dialog";
 import {MatButton} from "@angular/material/button";
 import {LeaderboardPopupService} from "../../services/leaderboard-popup.service";
+import {RestService} from "../../services/rest.service";
+import {StateService} from "../../services/state.service";
 
 @Component({
   selector: 'app-leaderboard-popup',
@@ -15,9 +17,23 @@ import {LeaderboardPopupService} from "../../services/leaderboard-popup.service"
   templateUrl: './leaderboard-popup.component.html',
   styleUrl: './leaderboard-popup.component.css'
 })
-export class LeaderboardPopupComponent {
+export class LeaderboardPopupComponent implements OnInit {
 
-  public constructor(private readonly leaderboardPopup: LeaderboardPopupService) {
+  protected scoreboards: WritableSignal<{ name: string; score: number }[]> = signal([]);
+
+  public constructor(private readonly leaderboardPopup: LeaderboardPopupService,
+                     private readonly restService: RestService,
+                     private readonly stateService: StateService) {
+  }
+
+  public async ngOnInit(): Promise<void> {
+    await this.initializeScoreboards();
+  }
+
+  private async initializeScoreboards(): Promise<void> {
+    const id = this.stateService.getBoard().boardId;
+    const scores = await this.restService.getLeaderboard(id);
+    this.scoreboards.set(scores);
   }
 
   protected closeDialog(): void {

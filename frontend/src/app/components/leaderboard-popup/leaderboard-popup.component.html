@@ -1,6 +1,24 @@
-<h1 mat-dialog-title>Popup Dialog</h1>
+<h1 mat-dialog-title>Leaderboard</h1>
 <div mat-dialog-content>
-
+  @if(scoreboards().length === 0) {
+    <p>No score available</p>
+  }
+  @else {
+    <table>
+      <tr>
+        <th>Rank</th>
+        <th>Player</th>
+        <th>Score</th>
+      </tr>
+    @for(score of scoreboards(); track $index) {
+      <tr>
+        <td>{{ $index + 1 }}</td>
+        <td>{{ score.name }}</td>
+        <td>{{ score.score }}</td>
+      </tr>
+    }
+    </table>
+  }
 </div>
 <div mat-dialog-actions>
   <button mat-button (click)="closeDialog()">Close</button>
