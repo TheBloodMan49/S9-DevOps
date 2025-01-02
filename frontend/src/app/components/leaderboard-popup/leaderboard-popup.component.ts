@@ -19,7 +19,7 @@ import {StateService} from "../../services/state.service";
 })
 export class LeaderboardPopupComponent implements OnInit {
 
-  protected scoreboards: WritableSignal<{ name: string; score: number }[]> = signal([]);
+  protected scoreboards: WritableSignal<{ player: string; score: number }[]> = signal([]);
 
   public constructor(private readonly leaderboardPopup: LeaderboardPopupService,
                      private readonly restService: RestService,

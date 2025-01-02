@@ -11,7 +11,7 @@ interface BoardResponse {
 
 interface LeaderboardResponse {
   boardId: number;
-  scores: Array<{ name: string, score: number }>;
+  scores: Array<{ player: string, score: number }>;
 }
 
 @Injectable({
@@ -29,8 +29,8 @@ export class RestService {
     })));
   }
 
-  public async getLeaderboard(boardId: number): Promise<Array<{ name: string, score: number }>> {
-    return firstValueFrom(this.http.get<LeaderboardResponse>(`/api/leaderboard/${boardId}`).pipe(map((ans) => {
+  public async getLeaderboard(boardId: number): Promise<Array<{ player: string, score: number }>> {
+    return firstValueFrom(this.http.get<LeaderboardResponse>(`/api/leaderboards/${boardId}`).pipe(map((ans) => {
       if ((Boolean(ans)) && typeof ans === 'object' && 'boardId' in ans && 'scores' in ans) {
         return ans.scores;
       } else {
