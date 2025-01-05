@@ -1,10 +1,9 @@
 import {UndoableCommand, UndoableSnapshot} from "interacto";
-import {BoardState} from "../models/board-state";
 import {StateService} from "../services/state.service";
 
 
 export class MoveTile extends UndoableCommand {
-  private state: BoardState;
+  private state: string;
   private shapshotCache: UndoableSnapshot;
 
   public constructor(private readonly stateService: StateService, private readonly index: number) {
@@ -12,11 +11,11 @@ export class MoveTile extends UndoableCommand {
   }
 
   public undo(): void {
-    this.stateService.setBoard(structuredClone(this.state));
+    this.stateService.setBoardFromSnapshot(this.state);
   }
 
   public redo(): void {
-    this.state = structuredClone(this.stateService.getBoard());
+    this.state = this.stateService.getBoard().snapshot();
     this.stateService.move(this.index);
   }
 

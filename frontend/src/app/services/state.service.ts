@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import {Injectable} from '@angular/core';
 import {Player} from "../models/player";
 import {BoardState} from "../models/board-state";
 
@@ -12,6 +12,10 @@ export class StateService {
 
   public setBoard(state: BoardState): void {
     this.currentState = state;
+  }
+
+  public setBoardFromSnapshot(snapshot: string): void {
+    this.currentState.fromSnapshot(snapshot);
   }
 
   public getBoard(): BoardState {

@@ -1,4 +1,4 @@
-<div id="hero">
+<div id="hero" >
 <!--  <div id="title">History</div>-->
 <!--  <div id="buttons">-->
 <!--    <div id="undo" (click)="undo()">Undo</div>-->
@@ -9,6 +9,11 @@
 <!--      <app-grid [cells]="move" [inactive]="true"></app-grid>-->
 <!--    }-->
 
-  <io-tree-history></io-tree-history>
+  <io-tree-history
+   [style.height]="'80%'"
+   [cmdViewHeight]="200"
+   [cmdViewWidth]="200"
+
+  />
 
 </div>
