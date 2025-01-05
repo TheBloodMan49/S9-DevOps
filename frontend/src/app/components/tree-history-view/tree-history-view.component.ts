@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, signal, WritableSignal, AfterViewInit} from '@angular/core';
 import {InteractoModule} from "interacto-angular";
 import {TreeHistoryModule} from "../../history.module";
 
@@ -11,6 +11,12 @@ import {TreeHistoryModule} from "../../history.module";
   templateUrl: './tree-history-view.component.html',
   styleUrl: './tree-history-view.component.css'
 })
-export class TreeHistoryViewComponent {
+export class TreeHistoryViewComponent implements AfterViewInit {
+  protected readonly root: WritableSignal<HTMLElement|undefined> = signal(undefined);
+
+  public ngAfterViewInit(): void {
+    this.root.set(document.getElementById('main-grid-container')!.cloneNode(true) as HTMLElement);
+    this.root()!.id = 'snapshot';
+  }
 
 }

@@ -6,7 +6,7 @@ import {BoardState} from "../models/board-state";
   providedIn: 'root'
 })
 export class StateService {
-  private player: Player;
+  private player: Player = new Player('');
   private currentState: BoardState;
 
 

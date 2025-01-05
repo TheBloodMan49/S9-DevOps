@@ -27,7 +27,6 @@ export class MenuViewComponent implements OnInit {
 
   private async initializePossibleBoards(): Promise<void> {
     this.possibleBoards.set(await this.getPossibleBoards());
-    console.log(this.possibleBoards);
   }
 
   public async getPossibleBoards(): Promise<Array<BoardState>> {
@@ -42,7 +41,6 @@ export class MenuViewComponent implements OnInit {
 
     this.gameService.getStateService().setBoard(board);
     this.gameService.getStateService().setPlayerName(this.playerName);
-    const res = await this.router.navigate(['/board']);
-    console.log(res);
+    await this.router.navigate(['/board']);
   }
 }

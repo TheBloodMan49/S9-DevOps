@@ -1,4 +1,4 @@
-import {Component, Input, WritableSignal} from '@angular/core';
+import {Component, Input} from '@angular/core';
 import {StateService} from "../../services/state.service";
 import {BoardState} from "../../models/board-state";
 import {InteractoModule} from "interacto-angular";

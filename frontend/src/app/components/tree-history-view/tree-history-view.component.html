@@ -1,4 +1,4 @@
-<div id="hero" >
+<div id="hero-history" >
 <!--  <div id="title">History</div>-->
 <!--  <div id="buttons">-->
 <!--    <div id="undo" (click)="undo()">Undo</div>-->
@@ -11,9 +11,9 @@
 
   <io-tree-history
    [style.height]="'80%'"
-   [cmdViewHeight]="200"
-   [cmdViewWidth]="200"
-
+   [cmdViewHeight]="50"
+   [cmdViewWidth]="50"
+   [rootRenderer]="root()"
   />
 
 </div>

@@ -1,5 +1,5 @@
-<div id="hero">
-  <div id="main-grid-container">
+<div id="hero-grid">
+  <div id="main-grid-container" class="grid-container">
       <div class="cell-hero" *ngFor="let _ of [].constructor(16); let i = index">
         <img [src]="cells.getCells()()[i]" alt="" [ioClick] (clickBinder)="cellClicked(i, $event)" />
       </div>
