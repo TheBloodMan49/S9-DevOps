@@ -17,14 +17,15 @@ export class BoardState {
     return this.name;
   }
 
-  private canMove(index1: number, index2: number): boolean {
-    // Move the cells if they are on the same line or same column
+  public isMovePossible(index1: number): boolean {
+    const index2 = this.cells.indexOf('');
     return index1 % 4 === index2 % 4 || Math.floor(index1 / 4) === Math.floor(index2 / 4);
   }
 
   public move(index: number): void {
+    console.log("Move called");
     const emptyIndex = this.cells.indexOf('');
-    if (emptyIndex === -1 || !this.canMove(index, emptyIndex)) {
+    if (emptyIndex === -1 || !this.isMovePossible(index)) {
       return;
     }
 

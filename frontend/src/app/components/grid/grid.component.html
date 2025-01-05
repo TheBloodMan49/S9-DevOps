@@ -1,7 +1,7 @@
 <div id="hero">
-  <div id="grid-container">
+  <div id="main-grid-container">
     @for(elem of getCellsAsList(); track elem.index) {
-      <app-cell [image]="elem.cell" (click)="cellClicked(elem.index)" (keydown.enter)="cellClicked(elem.index)"></app-cell>
+      <app-cell [image]="elem.cell" [ioClick] (clickBinder)="cellClicked(elem.index, $event)"></app-cell>
     }
   </div>
 
