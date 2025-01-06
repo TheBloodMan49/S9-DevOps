@@ -1,19 +1,21 @@
-import { Injectable } from '@angular/core';
+import {Injectable} from '@angular/core';
 import {Player} from "../models/player";
-import {Leaderboard} from "../models/leaderboard";
 import {BoardState} from "../models/board-state";
 
 @Injectable({
   providedIn: 'root'
 })
 export class StateService {
-  private player: Player;
-  private readonly leaderboard: Leaderboard;
+  private player: Player = new Player('');
   private currentState: BoardState;
 
 
   public setBoard(state: BoardState): void {
     this.currentState = state;
+  }
+
+  public setBoardFromSnapshot(snapshot: string): void {
+    this.currentState.fromSnapshot(snapshot);
   }
 
   public getBoard(): BoardState {
@@ -26,6 +28,10 @@ export class StateService {
 
   public getPlayer(): Player {
     return this.player;
+  }
+
+  public isMovePossible(index: number): boolean {
+    return this.currentState.isMovePossible(index);
   }
 
   public move(index: number): void {

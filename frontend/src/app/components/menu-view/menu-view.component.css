@@ -1,4 +1,4 @@
-#hero {
+#hero-menu {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -6,7 +6,7 @@
   gap: 1em;
 }
 
-#hero * {
+#hero-menu * {
   display: flex;
   justify-content: center;
 }

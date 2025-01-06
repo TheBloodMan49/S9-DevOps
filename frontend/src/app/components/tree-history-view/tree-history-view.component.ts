@@ -1,38 +1,22 @@
-import { Component } from '@angular/core';
-import {TreeHistory} from "../../models/tree-history";
-import {GridComponent} from "../grid/grid.component";
-import {BoardState} from "../../models/board-state";
-import {StateService} from "../../services/state.service";
+import {Component, signal, WritableSignal, AfterViewInit} from '@angular/core';
+import {InteractoModule} from "interacto-angular";
+import {TreeHistoryModule} from "../../history.module";
 
 @Component({
   selector: 'app-tree-history-view',
   standalone: true,
-  imports: [GridComponent],
+  imports: [
+    InteractoModule, TreeHistoryModule
+  ],
   templateUrl: './tree-history-view.component.html',
   styleUrl: './tree-history-view.component.css'
 })
-export class TreeHistoryViewComponent {
-    protected readonly history: TreeHistory;
-    protected currentMove: BoardState;
+export class TreeHistoryViewComponent implements AfterViewInit {
+  protected readonly root: WritableSignal<HTMLElement|undefined> = signal(undefined);
 
-    public constructor(private readonly state: StateService) {
-      this.currentMove = state.getBoard();
-    }
+  public ngAfterViewInit(): void {
+    this.root.set(document.getElementById('main-grid-container')!.cloneNode(true) as HTMLElement);
+    this.root()!.id = 'snapshot';
+  }
 
-    public undo(): void {
-
-    }
-
-    public redo(): void {
-
-    }
-
-    public selectMove(i: number): void {
-
-    }
-
-    protected getHistoryAsList(): Array<BoardState> {
-      // TODO
-      return [];
-    }
 }

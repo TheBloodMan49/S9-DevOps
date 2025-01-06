@@ -1,32 +1,7 @@
-#hero {
+#hero-history {
+  height: 100%;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
 }
 
-#hero * {
-  display: flex;
-  justify-content: center;
-}
-
-#title {
-  font-size: 1.5em;
-  padding: 0.5em 0;
-  color: white;
-  background: black;
-  width: 100%;
-
-}
-
-#buttons {
-  flex-direction: row;
-  justify-content: space-between;
-  width: 100%;
-}
-
-#buttons * {
-  display: flex;
-  width: 50%;
-  justify-content: center;
-}

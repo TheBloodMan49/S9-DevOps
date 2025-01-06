@@ -1,12 +1,16 @@
 import {Component, Input} from '@angular/core';
-import { CellComponent } from '../cell/cell.component';
 import {StateService} from "../../services/state.service";
 import {BoardState} from "../../models/board-state";
+import {InteractoModule} from "interacto-angular";
+import {PartialPointsTypedBinder} from "interacto";
+import {MoveTile} from "../../commands/moveTile";
+import {TreeHistoryModule} from "../../history.module";
+import {NgForOf} from "@angular/common";
 
 @Component({
   selector: 'app-grid',
   standalone: true,
-  imports: [CellComponent],
+  imports: [InteractoModule, TreeHistoryModule, NgForOf],
   templateUrl: './grid.component.html',
   styleUrl: './grid.component.css'
 })
@@ -15,20 +19,16 @@ export class GridComponent {
   @Input() public inactive = false;
 
   public constructor(private readonly stateService: StateService) {
+    this.cells = this.stateService.getBoard();
   }
 
-  protected getCellsAsList(): { index: number; cell: string }[] {
-    // Return array of tuple with the index and the cell value
-    return this.cells.getCells().map((cell, index) => {
-      return {index, cell};
-    });
-  }
+  protected cellClicked(index: number, binder: PartialPointsTypedBinder): void {
+    // console.log('Cell clicked:', index);
+    // console.log(this.cells);
 
-  protected cellClicked(index: number): void {
-    console.log('Cell clicked:', index);
-    console.log(this.cells);
-    this.stateService.move(index);
-    //this.cells = this.stateService.getBoard();
-    console.log(this.cells);
+    binder.when(_ => this.stateService.isMovePossible(index))
+      .toProduce(_ => new MoveTile(this.stateService, index))
+      .bind();
+
   }
 }
