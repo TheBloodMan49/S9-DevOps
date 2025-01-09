@@ -1,4 +1,4 @@
-import {Injectable} from '@angular/core';
+import {Injectable, signal, WritableSignal} from '@angular/core';
 import {Player} from "../models/player";
 import {BoardState} from "../models/board-state";
 
@@ -8,6 +8,7 @@ import {BoardState} from "../models/board-state";
 export class StateService {
   private player: Player = new Player('');
   private currentState: BoardState;
+  private readonly score: WritableSignal<number> = signal(0);
 
 
   public setBoard(state: BoardState): void {
@@ -36,5 +37,9 @@ export class StateService {
 
   public move(index: number): void {
     this.currentState.move(index);
+  }
+
+  public getScore(): WritableSignal<number> {
+    return this.score;
   }
 }
