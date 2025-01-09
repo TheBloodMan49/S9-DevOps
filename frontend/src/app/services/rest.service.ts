@@ -3,10 +3,17 @@ import { BoardState } from '../models/board-state';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom, map } from 'rxjs';
 
+interface Motif {
+  id: number;
+  motif: Array<string>;
+  nbTimes: number;
+}
+
 interface BoardResponse {
   startingGrid: Array<string>;
   name: string;
   boardId: number;
+  motifs: Array<Motif>;
 }
 
 interface LeaderboardResponse {
@@ -24,7 +31,7 @@ export class RestService {
   public async getPossibleBoards(): Promise<Array<BoardState>> {
     return firstValueFrom(this.http.get<Array<BoardResponse>>('/api/grids').pipe(map((ans) => {
       return ans.map((board) => {
-        return new BoardState(board.startingGrid, board.name, board.boardId);
+        return new BoardState(board.startingGrid, board.name, board.boardId, board.motifs);
       });
     })));
   }

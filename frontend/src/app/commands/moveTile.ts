@@ -18,6 +18,12 @@ export class MoveTile extends UndoableCommand {
   public redo(): void {
     this.state = this.stateService.getBoard().snapshot();
     this.stateService.move(this.index);
+    if (this.stateService.getBoard().isPatternComplete()) {
+      this.stateService.getBoard().nextMotif();
+    }
+    if (this.stateService.isGameEnded()) {
+      console.log('Game ended');
+    }
     this.stateService.getScore().update((x) => x + 1);
   }
 

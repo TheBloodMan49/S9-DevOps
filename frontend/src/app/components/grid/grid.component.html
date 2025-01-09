@@ -1,8 +1,22 @@
 <div id="hero-grid">
   <div id="main-grid-container" class="grid-container">
-      <div class="cell-hero" *ngFor="let _ of [].constructor(16); let i = index">
+      <div
+        class="cell-hero"
+        *ngFor="let _ of [].constructor(16); let i = index"
+        [ngClass]="{'cell-hero-selected': cells.isPartOfPattern(i)}"
+      >
         <img [src]="cells.getCells()()[i]" alt="" [ioClick] (clickBinder)="cellClicked(i, $event)" />
       </div>
+  </div>
+
+  <div id="pattern-container">
+    <div id="pattern-title">Motif à assembler : </div>
+    <div id="pattern-grid" class="grid-container">
+      <div class="cell-pattern" *ngFor="let _ of [].constructor(2); let i = index">
+        <img [src]="cells.getCurrentMotif().motif[i]" alt="" />
+      </div>
+    </div>
+    <div id="pattern-times">x{{cells.getCurrentMotif().nbTimes}}</div>
   </div>
 
 </div>

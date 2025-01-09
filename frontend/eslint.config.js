@@ -37,6 +37,7 @@ module.exports = tseslint.config(
       "@typescript-eslint/array-type": "off",
       "@typescript-eslint/no-unused-vars": "warn",
       "@typescript-eslint/restrict-template-expressions": "off",
+      "@typescript-eslint/max-parameters": "4",
       "@angular-eslint/directive-selector": [
         "error",
         {
