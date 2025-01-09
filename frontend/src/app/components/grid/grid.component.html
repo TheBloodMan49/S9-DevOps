@@ -12,7 +12,7 @@
   <div id="pattern-container">
     <div id="pattern-title">Motif à assembler : </div>
     <div id="pattern-grid" class="grid-container">
-      <div class="cell-pattern" *ngFor="let _ of [].constructor(2); let i = index">
+      <div class="cell-pattern cell-hero" *ngFor="let _ of [].constructor(2); let i = index">
         <img [src]="cells.getCurrentMotif().motif[i]" alt="" />
       </div>
     </div>
