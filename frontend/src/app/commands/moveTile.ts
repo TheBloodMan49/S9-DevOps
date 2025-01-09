@@ -12,11 +12,13 @@ export class MoveTile extends UndoableCommand {
 
   public undo(): void {
     this.stateService.setBoardFromSnapshot(this.state);
+    this.stateService.getScore().update((x) => x + 1);
   }
 
   public redo(): void {
     this.state = this.stateService.getBoard().snapshot();
     this.stateService.move(this.index);
+    this.stateService.getScore().update((x) => x + 1);
   }
 
   public execution(): void {
