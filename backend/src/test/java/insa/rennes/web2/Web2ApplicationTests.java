@@ -1,86 +1,62 @@
 package insa.rennes.web2;
 
 import insa.rennes.web2.model.Leaderboard;
-import insa.rennes.web2.model.PredefinedGrid;
-import insa.rennes.web2.model.PredefinedMotif;
 import insa.rennes.web2.model.RecordScore;
-import insa.rennes.web2.service.LeaderboardRepository;
-import insa.rennes.web2.service.PredefinedGridsRepository;
 import insa.rennes.web2.service.RestServices;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.http.MediaType;
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.web.servlet.MockMvc;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import static insa.rennes.web2.Web2Application.FOLDER;
+import static org.hamcrest.collection.IsCollectionWithSize.hasSize;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+@ExtendWith(SpringExtension.class)
 @SpringBootTest
+@AutoConfigureMockMvc
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
 class Web2ApplicationTests {
-
-	@MockBean
-	private LeaderboardRepository leaderboardRepository;
-	@MockBean
-	private PredefinedGridsRepository gridsRepository;
-
 	@Autowired
-	private RestServices restServices;
+	private MockMvc mvc;
 
-	PredefinedGrid predefinedGrid;
-	Leaderboard leaderboard;
-	RecordScore score1;
-	RecordScore score2;
-	List<String> startingGrid;
-	List<RecordScore> scores;
-	List<PredefinedMotif> motifs;
+	@MockBean
+	private RestServices services;
 
-	@BeforeEach
-	void setUp() {
-		this.leaderboardRepository.deleteAll();
-		this.gridsRepository.deleteAll();
-
-		predefinedGrid = new PredefinedGrid(1, "WebDev");
-		leaderboard = new Leaderboard(1);
-
-		score1 = new RecordScore();
+	@Test
+	public void testGetLeaderboard() throws Exception {
+		Leaderboard leaderboard = new Leaderboard(1);
+		RecordScore score1 = new RecordScore();
 		score1.setUuid(666);
 		score1.setScore(25);
 		score1.setPlayer("TheBloodMan");
-
-		score2 = new RecordScore();
+		RecordScore score2 = new RecordScore();
 		score2.setUuid(999);
 		score2.setScore(37);
 		score2.setPlayer("Deleranax");
-
-		scores = List.of(score1, score2);
+		List<RecordScore> scores = List.of(score1, score2);
 		leaderboard.setScores(scores);
+		Mockito.when(services.getLeaderboard(1)).thenReturn(leaderboard);
 
-		startingGrid = List.of(
-				"/dev/angular.webp",
-				"/dev/gitlab.webp",
-				"/dev/java.webp",
-				"/dev/npm.webp",
-				"/dev/spring.webp",
-				"/dev/ts.webp",
-				"/dev/angular.webp",
-				"/dev/gitlab.webp"
-		);
-		predefinedGrid.setStartingGrid(startingGrid);
+		mvc.perform(get("/api/v1/leaderboards/1"))
+			.andExpect(status().isOk())
+			.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+			.andExpect(jsonPath("$.scores", hasSize(2)))
+			.andExpect(jsonPath("$.scores[0].player").value("TheBloodMan"))
+			.andExpect(jsonPath("$.scores[1].player").value("Deleranax"));
 
-		motifs.add(new PredefinedMotif(new ArrayList<>(List.of(FOLDER + "ts.webp", FOLDER + "ts.webp")), 1));
-		motifs.add(new PredefinedMotif(new ArrayList<>(List.of(FOLDER + "java.webp", FOLDER + "spring.webp")), 2));
-		motifs.add(new PredefinedMotif(new ArrayList<>(List.of(FOLDER + "gitlab.webp", FOLDER + "angular.webp")), 3));
-		predefinedGrid.setMotifs(motifs);
 
-		this.leaderboardRepository.save(leaderboard);
-		this.gridsRepository.save(predefinedGrid);
-	}
-
-	@Test
-	public void ???() {
+		mvc.perform(get("/api/v2/public/todo/todo/get/2"))
+				.andExpect(status().isNotFound());
 	}
 
 }
