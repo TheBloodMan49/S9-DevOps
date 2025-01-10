@@ -25,6 +25,7 @@ export class BoardViewComponent implements OnInit {
     if (this.stateService.getPlayer().getName() === '') {
       await this.router.navigate(['/']);
     }
+    this.bindings.undoHistory.clear();
     this.stateService.startGame();
   }
 }
