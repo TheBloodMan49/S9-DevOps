@@ -23,7 +23,7 @@ public class Web2Application {
 	@Autowired
 	private LeaderboardRepository leaderboardRepository;
 
-	private static final String FOLDER = "/dev/";
+	public static final String FOLDER = "/dev/";
 
 	public static void main(String[] args) {
 		SpringApplication.run(Web2Application.class, args);
