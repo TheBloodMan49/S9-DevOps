@@ -1,9 +1,10 @@
 package insa.rennes.web2.model;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import lombok.Data;
-import lombok.Generated;
 import lombok.NoArgsConstructor;
 
 @Data
@@ -11,7 +12,7 @@ import lombok.NoArgsConstructor;
 @Entity
 public class RecordScore {
     @Id
-    @Generated
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int uuid;
     private int score;
     private String player;
