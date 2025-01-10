@@ -1,14 +1,24 @@
 import {signal, WritableSignal} from "@angular/core";
 
+interface Motif {
+  motif: Array<string>;
+  nbTimes: number;
+  id: number;
+}
+
 export class BoardState {
   private readonly cells: WritableSignal<Array<string>> = signal([]);
   private name: string;
-  public boardId: number;
+  private boardId: number;
+  private readonly motifs: Array<Motif>;
+  private currentMotif: number;
 
-  public constructor(cells: Array<string>, name?: string, boardId?: number) {
+  public constructor(cells: Array<string>, name?: string, boardId?: number, motifs?: Array<Motif>) {
     this.cells.set(cells);
     this.name = name ?? 'Board';
     this.boardId = boardId ?? -1;
+    this.motifs = motifs ?? [];
+    this.currentMotif = 0;
   }
 
   public getCells(): WritableSignal<Array<string>> {
@@ -17,6 +27,15 @@ export class BoardState {
 
   public getName(): string {
     return this.name;
+  }
+
+  public getCurrentMotif(): Motif {
+    return this.motifs[this.currentMotif];
+  }
+
+  public nextMotif(): number {
+    this.currentMotif = this.currentMotif + 1;
+    return this.currentMotif;
   }
 
   public isMovePossible(index1: number): boolean {
@@ -79,5 +98,36 @@ export class BoardState {
     this.cells.set(data.cells);
     this.name = data.name;
     this.boardId = data.boardId;
+  }
+
+  public getBoardId(): number {
+    return this.boardId;
+  }
+
+  public isPartOfPattern(i: number): boolean {
+    if (this.cells()[i] === '') {
+      return false;
+    }
+    if (
+      i%4 !== 0 &&
+      this.cells()[i] === this.getCurrentMotif().motif[1] &&
+      this.cells()[i-1] === this.getCurrentMotif().motif[0]
+    ) { return true; }
+    else if (
+      i%4 !== 3 &&
+      this.cells()[i] === this.getCurrentMotif().motif[0] &&
+      this.cells()[i+1] === this.getCurrentMotif().motif[1]
+    ) { return true; }
+    return false;
+  }
+
+  public isPatternComplete(): boolean {
+    let nb = 0;
+    for (let i = 0; i < 16; i++) {
+      if (this.isPartOfPattern(i)) {
+        nb++;
+      }
+    }
+    return nb === 2*this.getCurrentMotif().nbTimes;
   }
 }

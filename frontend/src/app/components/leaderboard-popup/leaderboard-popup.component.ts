@@ -31,7 +31,7 @@ export class LeaderboardPopupComponent implements OnInit {
   }
 
   private async initializeScoreboards(): Promise<void> {
-    const id = this.stateService.getBoard().boardId;
+    const id = this.stateService.getBoard().getBoardId();
     const scores = await this.restService.getLeaderboard(id);
     this.scoreboards.set(scores);
   }

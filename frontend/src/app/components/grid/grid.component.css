@@ -2,6 +2,7 @@
   display:flex;
   justify-content: center;
   align-items: center;
+  flex-direction: column;
 }
 
 .grid-container {
@@ -21,4 +22,32 @@
   align-items: center;
   border: 1px solid black;
   aspect-ratio: 1;
+}
+
+.cell-hero-selected {
+  background-color: green;
+}
+
+#pattern-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  margin-top: 1em;
+}
+
+#pattern-title {
+  margin-right: 1em;
+  font-size: 1.5rem;
+}
+
+#pattern-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: min-content;
+}
+
+#pattern-times {
+  margin-left: 1em;
+  font-size: 2rem;
 }

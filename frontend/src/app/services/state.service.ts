@@ -8,6 +8,11 @@ import {BoardState} from "../models/board-state";
 export class StateService {
   private player: Player = new Player('');
   private currentState: BoardState;
+  private gameEnded: boolean;
+
+  public constructor() {
+    this.gameEnded = false;
+  }
   private readonly score: WritableSignal<number> = signal(0);
 
 
@@ -37,6 +42,14 @@ export class StateService {
 
   public move(index: number): void {
     this.currentState.move(index);
+  }
+
+  public startGame() {
+    this.gameEnded = false;
+  }
+
+  public isGameEnded(): boolean {
+    return this.gameEnded;
   }
 
   public getScore(): WritableSignal<number> {
