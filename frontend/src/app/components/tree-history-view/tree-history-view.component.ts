@@ -1,6 +1,7 @@
 import {Component, signal, WritableSignal, AfterViewInit} from '@angular/core';
 import {InteractoModule} from "interacto-angular";
 import {TreeHistoryModule} from "../../history.module";
+import {StateService} from "../../services/state.service";
 
 @Component({
   selector: 'app-tree-history-view',
@@ -14,9 +15,12 @@ import {TreeHistoryModule} from "../../history.module";
 export class TreeHistoryViewComponent implements AfterViewInit {
   protected readonly root: WritableSignal<HTMLElement|undefined> = signal(undefined);
 
+  public constructor(
+    private readonly stateService: StateService,
+  ) {}
+
   public ngAfterViewInit(): void {
-    this.root.set(document.getElementById('main-grid-container')!.cloneNode(true) as HTMLElement);
-    this.root()!.id = 'snapshot';
+    this.root.set(this.stateService.getBoard().toHTML());
   }
 
 }

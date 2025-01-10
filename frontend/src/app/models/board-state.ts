@@ -35,7 +35,6 @@ export class BoardState {
 
   public nextMotif(): number {
     this.currentMotif = (this.currentMotif + 1) % this.motifs.length;
-    console.log("Motif: "+this.currentMotif);
     return this.currentMotif;
   }
 
@@ -45,12 +44,8 @@ export class BoardState {
   }
 
   public move(index: number): void {
-    console.log("Move called");
     const emptyIndex = this.cells().indexOf('');
     if (emptyIndex === -1 || !this.isMovePossible(index)) {
-      console.log("Move not possible");
-      console.log(emptyIndex);
-      console.log(index);
       return;
     }
 

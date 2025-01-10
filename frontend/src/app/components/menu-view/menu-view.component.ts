@@ -30,15 +30,10 @@ export class MenuViewComponent implements OnInit {
   }
 
   public async getPossibleBoards(): Promise<Array<BoardState>> {
-    // Get the possible boards from the game service (Promise) and wait for it to resolve
     return this.gameService.getRestService().getPossibleBoards();
   }
 
   public async selectBoard(board: BoardState): Promise<void> {
-    // Set the board in the game service
-    // Set the player name in the game service
-    // And navigate to /board
-
     this.gameService.getStateService().setBoard(board);
     this.gameService.getStateService().setPlayerName(this.playerName);
     await this.router.navigate(['/board']);
