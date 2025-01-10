@@ -25,23 +25,15 @@ export class MoveTile extends UndoableCommand {
         this.stateService.endGame();
       }
     }
-    if (this.stateService.isGameEnded()) {
-      // console.log('Game ended');
-    }
-    // console.log(this.stateService.getScore()());
   }
 
   public execution(): void {
-    // console.log('MoveTile execution');
     this.redo();
   }
 
   public override getVisualSnapshot(): UndoableSnapshot {
     if (this.snapshotCache === undefined) {
-      // this.shapshotCache = document.getElementById('main-grid-container')!.cloneNode(true) as HTMLElement;
-      // this.shapshotCache.id = 'snapshot';
       this.snapshotCache = this.stateService.getBoard().toHTML();
-      // console.log('Snapshot created');
     }
     return this.snapshotCache;
   }

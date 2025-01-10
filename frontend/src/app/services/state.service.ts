@@ -57,10 +57,7 @@ export class StateService {
   public endGame() {
     this.restService.postScore(this.currentState.getBoardId(), this.player.getName(), this.score());
     this.endgamePopupService.openPopup();
-  }
-
-  public isGameEnded(): boolean {
-    return this.gameEnded;
+    this.gameEnded = true;
   }
 
   public getScore(): WritableSignal<number> {
