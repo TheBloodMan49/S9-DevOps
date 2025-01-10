@@ -34,7 +34,8 @@ export class BoardState {
   }
 
   public nextMotif(): number {
-    this.currentMotif = this.currentMotif + 1;
+    this.currentMotif = (this.currentMotif + 1) % this.motifs.length;
+    console.log("Motif: "+this.currentMotif);
     return this.currentMotif;
   }
 
@@ -128,6 +129,10 @@ export class BoardState {
         nb++;
       }
     }
-    return nb === 2*this.getCurrentMotif().nbTimes;
+    return nb === 2*this.getCurrentMotif().nbTimes ||
+      (
+        this.getCurrentMotif().motif[0] === this.getCurrentMotif().motif[1] &&
+        nb === this.getCurrentMotif().nbTimes+1
+      );
   }
 }

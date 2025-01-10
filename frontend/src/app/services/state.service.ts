@@ -1,6 +1,8 @@
 import {Injectable, signal, WritableSignal} from '@angular/core';
 import {Player} from "../models/player";
 import {BoardState} from "../models/board-state";
+import {RestService} from "./rest.service";
+import {EndgamePopupService} from "./endgame-popup.service";
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +12,10 @@ export class StateService {
   private currentState: BoardState;
   private gameEnded: boolean;
 
-  public constructor() {
+  public constructor(
+    private readonly restService: RestService,
+    private readonly endgamePopupService: EndgamePopupService,
+  ) {
     this.gameEnded = false;
   }
   private readonly score: WritableSignal<number> = signal(0);
@@ -46,6 +51,12 @@ export class StateService {
 
   public startGame() {
     this.gameEnded = false;
+    this.score.set(0);
+  }
+
+  public endGame() {
+    this.restService.postScore(this.currentState.getBoardId(), this.player.getName(), this.score());
+    this.endgamePopupService.openPopup();
   }
 
   public isGameEnded(): boolean {

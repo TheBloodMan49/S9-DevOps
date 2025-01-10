@@ -45,4 +45,8 @@ export class RestService {
       }
     })));
   }
+
+  public async postScore(boardId: number, playerName: string, score: number): Promise<void> {
+    this.http.post(`/api/score/${boardId}`, { player: playerName, score: score }).subscribe();
+  }
 }
