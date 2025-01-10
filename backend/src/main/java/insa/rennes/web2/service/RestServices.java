@@ -28,7 +28,9 @@ public class RestServices {
         List<RecordScore> scores = leaderboard.getScores();
         scores.add(score);
         scores.sort(Comparator.comparingInt(RecordScore::getScore));
-        scores.removeLast();
+        if (scores.size() > 5) {
+            scores.removeLast();
+        }
         leaderboard.setScores(scores);
         this.leaderboardRepository.save(leaderboard);
         return score;
