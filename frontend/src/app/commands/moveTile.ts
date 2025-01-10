@@ -26,13 +26,13 @@ export class MoveTile extends UndoableCommand {
       }
     }
     if (this.stateService.isGameEnded()) {
-      console.log('Game ended');
+      // console.log('Game ended');
     }
-    console.log(this.stateService.getScore()());
+    // console.log(this.stateService.getScore()());
   }
 
   public execution(): void {
-    console.log('MoveTile execution');
+    // console.log('MoveTile execution');
     this.redo();
   }
 
@@ -41,7 +41,7 @@ export class MoveTile extends UndoableCommand {
       // this.shapshotCache = document.getElementById('main-grid-container')!.cloneNode(true) as HTMLElement;
       // this.shapshotCache.id = 'snapshot';
       this.snapshotCache = this.stateService.getBoard().toHTML();
-      console.log('Snapshot created');
+      // console.log('Snapshot created');
     }
     return this.snapshotCache;
   }
