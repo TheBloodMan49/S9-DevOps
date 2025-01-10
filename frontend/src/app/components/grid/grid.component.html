@@ -6,7 +6,7 @@
         *ngFor="let _ of [].constructor(16); let i = index"
         [ngClass]="{'cell-hero-selected': cells.isPartOfPattern(i)}"
       >
-        <img [src]="cells.getCells()()[i]" alt="" [ioClick] (clickBinder)="cellClicked(i, $event)" />
+        <img [src]="cells.getCells()()[i]" alt="" [ioClick] (clickBinder)="cellClicked(i, $event)" class="cell-img"/>
       </div>
     </div>
   </div>

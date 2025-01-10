@@ -135,4 +135,14 @@ export class BoardState {
         nb === this.getCurrentMotif().nbTimes+1
       );
   }
+
+  public toHTML(): HTMLElement {
+    let html = document.getElementById('main-grid-container')!.cloneNode(true) as HTMLElement;
+    html.id = 'snapshot';
+    let els = html.getElementsByClassName('cell-img');
+    for (let i = 0; i < els.length; i++) {
+      els.item(i)!.setAttribute('src', this.cells()[i]);
+    }
+    return html;
+  }
 }

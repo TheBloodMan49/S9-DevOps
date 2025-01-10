@@ -4,7 +4,7 @@ import {StateService} from "../services/state.service";
 
 export class MoveTile extends UndoableCommand {
   private state: string;
-  private shapshotCache: UndoableSnapshot;
+  private snapshotCache: UndoableSnapshot;
 
   public constructor(private readonly stateService: StateService, private readonly index: number) {
     super();
@@ -37,11 +37,12 @@ export class MoveTile extends UndoableCommand {
   }
 
   public override getVisualSnapshot(): UndoableSnapshot {
-    if (this.shapshotCache === undefined) {
-      this.shapshotCache = document.getElementById('main-grid-container')!.cloneNode(true) as HTMLElement;
-      this.shapshotCache.id = 'snapshot';
+    if (this.snapshotCache === undefined) {
+      // this.shapshotCache = document.getElementById('main-grid-container')!.cloneNode(true) as HTMLElement;
+      // this.shapshotCache.id = 'snapshot';
+      this.snapshotCache = this.stateService.getBoard().toHTML();
       console.log('Snapshot created');
     }
-    return this.shapshotCache;
+    return this.snapshotCache;
   }
 }
