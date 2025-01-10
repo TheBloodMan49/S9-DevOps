@@ -5,22 +5,28 @@
   flex-direction: column;
 }
 
+#main-grid-hero {
+  background-color: #f5f5f5;
+}
+
 .grid-container {
   display: grid;
   width: auto;
   height: 100%;
   grid-template-columns: repeat(4, 1fr);
   justify-content: center;
-  background-color: #f5f5f5;
+}
+
+.cell-hero {
+  border: 1px solid black;
 }
 
 .cell-hero img {
-  width: auto;
-  height: 100%;
+  width: 100%;
+  height: auto;
   display: flex;
   justify-content: center;
   align-items: center;
-  border: 1px solid black;
   aspect-ratio: 1;
 }
 
@@ -44,7 +50,7 @@
 #pattern-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  width: min-content;
+  width: max-content;
 }
 
 #pattern-times {
