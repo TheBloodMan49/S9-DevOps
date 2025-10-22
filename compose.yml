@@ -1,0 +1,35 @@
+services:
+
+  frontend:
+    container_name: taquin-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    networks:
+      - webnet
+
+  frontend-dev:
+    container_name: taquin-frontend-dev
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "4200:4200"
+    networks:
+      - webnet
+    
+  backend:
+    container_name: taquin-backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    expose:
+      - "8080"
+    networks:
+      - webnet
+
+networks:
+  webnet:
+    driver: bridge
