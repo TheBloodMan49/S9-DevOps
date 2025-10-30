@@ -3,5 +3,4 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install
 COPY . .
-RUN mv src/proxy-docker.conf.json src/proxy.conf.json
 CMD ["npm", "run", "start"]
