@@ -1,15 +1,34 @@
 stages:
+  - test
   - build
+
+test-back:
+  image: maven:3.9-eclipse-temurin-21
+  stage: test
+  script:
+    - cd backend
+    - mvn clean verify -Dmaven.test.failure.ignore=false
+  artifacts:
+    when: always
+    reports:
+      junit: backend/target/surefire-reports/TEST-*.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: backend/target/site/jacoco/jacoco.xml
+    paths:
+      - backend/target/surefire-reports/
+      - backend/target/site/jacoco/
+    expire_in: 1 hour
 
 build-back:
   image: maven:3.9-eclipse-temurin-21
   stage: build
+  needs: ["test-back"]
   script:
     - cd backend
-    - mvn clean package spring-boot:repackage
+    - mvn package spring-boot:repackage -DskipTests
   artifacts:
     paths:
-      - backend/target/site/jacoco/jacoco.xml
       - backend/target/web2-0.0.1-SNAPSHOT.jar
     expire_in: 1 hour
 
