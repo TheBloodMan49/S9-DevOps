@@ -64,9 +64,11 @@ docker-builder-for-my-project:
       when: never
     - changes:
         - "backend/**/*"
+        - "frontend/**/*"
         - ".gitlab-ci.yml"
       when: always
   dependencies:
+    - build-front
     - build-back
   script:
     - mkdir -p /kaniko/.docker
