@@ -1,3 +1,4 @@
+name: devops-app
 services:
 
   frontend:
