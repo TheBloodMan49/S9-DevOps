@@ -1,6 +1,7 @@
 stages:
   - test
   - build
+  - deploy
 
 test-back:
   image: maven:3.9-eclipse-temurin-21
@@ -49,3 +50,25 @@ build-front:
     paths:
       - frontend/dist/frontend/
     expire_in: 1 hour
+
+docker-builder-for-my-project:
+  image:
+    name: gcr.io/kaniko-project/executor:v1.5.1-debug
+    entrypoint: [""]
+  stage: deploy
+  rules:
+    - changes:
+        - "*.md"
+        - "*.spec.ts"
+        - "*/src/test/*"
+      when: never
+    - changes:
+        - "backend/**/*"
+        - ".gitlab-ci.yml"
+      when: always
+  dependencies:
+    - build-back
+  script:
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"$CI_REGISTRY_USER\",\"password\":\"$CI_REGISTRY_PASSWORD\"}}}" > /kaniko/.docker/config.json
+    - /kaniko/executor --context $CI_PROJECT_DIR/backend --dockerfile $CI_PROJECT_DIR/backend/Dockerfile --destination $CI_REGISTRY_IMAGE/backend:latest
