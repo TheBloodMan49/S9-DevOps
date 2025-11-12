@@ -11,6 +11,10 @@ leaks:gitleak:
     stage: leaks
     script:
       - gitleaks git -v --report-path="gitleaks-report.json"
+    artifacts:
+      paths:
+        - "gitleaks-report.json"
+      expire_in: 7 days
 
 test-back:
   image: maven:3.9-eclipse-temurin-21
