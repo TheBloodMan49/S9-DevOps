@@ -69,6 +69,7 @@ docker-builder-for-my-project:
     name: gcr.io/kaniko-project/executor:v1.5.1-debug
     entrypoint: [""]
   stage: deploy
+  tags: [insa]
   rules:
     - changes:
         - "*.md"
