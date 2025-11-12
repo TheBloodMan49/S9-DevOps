@@ -10,7 +10,7 @@ leaks:gitleak:
       entrypoint: [""]
     stage: leaks
     script:
-      - gitleaks -v --repo-path=./ --config=gitleaks.toml
+      - gitleaks -v --report-path=./ --config=gitleaks.toml
 
 test-back:
   image: maven:3.9-eclipse-temurin-21
