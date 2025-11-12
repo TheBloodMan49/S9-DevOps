@@ -1,7 +1,16 @@
 stages:
+  - leaks
   - test
   - build
   - deploy
+
+leaks:gitleak:
+    image:
+      name: "zricethezav/gitleaks:latest"
+      entrypoint: [""]
+    stage: leaks
+    script:
+      - gitleaks -v --repo-path=./ --config=gitleaks.toml
 
 test-back:
   image: maven:3.9-eclipse-temurin-21
