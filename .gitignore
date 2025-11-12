@@ -1,1 +1,10 @@
 .idea/
+
+monitor/prometheus/data/*
+!monitor/prometheus/data/.gitkeep
+
+monitor/grafana/config/*
+!monitor/grafana/config/.gitkeep
+
+# Dirty fix to make grafana config persistant
+!monitor/grafana/config/grafana.db
