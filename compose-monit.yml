@@ -42,3 +42,4 @@ services:
 networks:
   default:
     driver: bridge
+    name: taquin-monit-net

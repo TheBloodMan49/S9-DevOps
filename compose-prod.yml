@@ -1,0 +1,15 @@
+services:
+  frontend:
+    image: gitlab.insa-rennes.fr:5050/devops-2025/devops_mohamed-allay_paul-gasnier_kevin-tollemer/frontend:latest
+    container_name: taquin-frontend
+    ports: 
+      - 80:80
+
+  backend:
+    image: gitlab.insa-rennes.fr:5050/devops-2025/devops_mohamed-allay_paul-gasnier_kevin-tollemer/backend:latest
+    container_name: taquin-backend
+
+networks:
+  default:
+    driver: bridge
+    name: taquin-net
