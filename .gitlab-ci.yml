@@ -4,6 +4,9 @@ stages:
   - test
   - deploy
 
+variables:
+  MAVEN_OPTS: "-Dhttps.protocols=TLSv1.2 -Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
 leaks:gitleak:
     image:
       name: "zricethezav/gitleaks:latest"
@@ -38,7 +41,7 @@ test-back:
       files:
         - backend/pom.xml
     paths:
-      - backend/.m2
+      - .m2/repository
   dependencies:
     - build-back
 
@@ -51,7 +54,14 @@ build-back:
   artifacts:
     paths:
       - backend/target/web2-0.0.1-SNAPSHOT.jar
+      - .m2/repository/
     expire_in: 1 hour
+  cache:
+    key:
+      files:
+        - backend/pom.xml
+    paths:
+      - .m2/repository
 
 build-front:
   image: node:24-alpine
@@ -69,6 +79,7 @@ build-front:
   artifacts:
     paths:
       - frontend/dist/frontend/
+      - frontend/node_modules/
     expire_in: 1 hour
 
 deploy-back:
@@ -90,6 +101,11 @@ deploy-back:
   dependencies:
     - build-back
   cache:
+    key:
+      files:
+        - backend/pom.xml
+    paths:
+      - .m2/repository
     
   script:
     - mkdir -p /kaniko/.docker
