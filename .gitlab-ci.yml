@@ -54,7 +54,7 @@ build-back:
   artifacts:
     paths:
       - backend/target/web2-0.0.1-SNAPSHOT.jar
-      - .m2/repository/
+      - backend/target/
     expire_in: 1 hour
   cache:
     key:
@@ -79,7 +79,7 @@ build-front:
   artifacts:
     paths:
       - frontend/dist/frontend/
-      - frontend/node_modules/
+      - frontend/.angular/
     expire_in: 1 hour
 
 deploy-back:
