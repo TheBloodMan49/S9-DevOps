@@ -105,6 +105,34 @@ public class Web2Application {
 		predefinedGrid2.setMotifs(motifs2);
 
 		this.gridsRepository.save(predefinedGrid2);
+
+		PredefinedGrid predefinedGrid3 = new PredefinedGrid(3, "simplepourtestfront");
+		this.leaderboardRepository.save(new Leaderboard(3));
+
+		List<String> startingGrid3 = new ArrayList<>();
+		startingGrid3.add(FOLDER + "angular.webp");
+		startingGrid3.add(FOLDER + "gitlab.webp");
+		startingGrid3.add(FOLDER + "java.webp");
+		startingGrid3.add(FOLDER + "npm.webp");
+		startingGrid3.add(FOLDER + "spring.webp");
+		startingGrid3.add(FOLDER + "ts.webp");
+		startingGrid3.add(FOLDER + "spring.webp");
+		startingGrid3.add(FOLDER + "npm.webp");
+		startingGrid3.add(FOLDER + "java.webp");
+		startingGrid3.add(FOLDER + "gitlab.webp");
+		startingGrid3.add(FOLDER + "angular.webp");
+		startingGrid3.add(FOLDER + "ts.webp");
+		startingGrid3.add("");
+		startingGrid3.add(FOLDER + "java.webp");
+		startingGrid3.add(FOLDER + "spring.webp");
+		startingGrid3.add(FOLDER + "npm.webp");
+		predefinedGrid3.setStartingGrid(startingGrid3);
+
+		List<PredefinedMotif> motifs3 = new ArrayList<>();
+		motifs3.add(new PredefinedMotif(new ArrayList<>(List.of(FOLDER + "java.webp", FOLDER + "java.webp")), 1));
+		motifs3.add(new PredefinedMotif(new ArrayList<>(List.of(FOLDER + "spring.webp", FOLDER + "java.webp")), 1));
+		predefinedGrid3.setMotifs(motifs3);
+		this.gridsRepository.save(predefinedGrid3);
 	}
 
 }

@@ -19,6 +19,26 @@ leaks:gitleak:
         - "gitleaks-report.json"
       expire_in: 7 days
 
+test-front:
+  image: cypress/base:16
+  stage: test
+  cache:
+    key:
+      files:
+        - frontend/package-lock.json
+    paths:
+      - frontend/node_modules/
+  script:
+    - cd frontend
+    - npx cypress run --headless
+  artifacts:
+    when: always
+    paths:
+      - frontend/cypress/videos/
+      - frontend/cypress/screenshots/
+    reports:
+      junit: frontend/cypress/results/*.xml
+
 test-back:
   image: maven:3.9-eclipse-temurin-21
   stage: test
