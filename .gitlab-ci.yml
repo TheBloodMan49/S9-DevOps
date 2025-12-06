@@ -20,7 +20,7 @@ leaks:gitleak:
       expire_in: 7 days
 
 test-front:
-  image: cypress/base:24
+  image: cypress/base:22
   stage: test
   cache:
     key:
