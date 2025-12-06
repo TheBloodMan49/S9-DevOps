@@ -30,6 +30,7 @@ test-front:
       - frontend/node_modules/
   script:
     - cd frontend
+    - npm ci
     - npx cypress run --headless
   artifacts:
     when: always
