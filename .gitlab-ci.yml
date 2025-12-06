@@ -49,7 +49,7 @@ leaks:gitleak:
       - gitleaks -v --repo-path=./ --config=gitleaks.toml
 
 test-front:
-  image: cypress/base:24
+  image: cypress/base:22
   stage: test
   cache:
     key:
