@@ -131,6 +131,11 @@ deploy-front:
   dependencies:
     - build-front
   cache:
+    key:
+      files:
+        - frontend/package-lock.json
+    paths:
+      - frontend/node_modules/
     
   script:
     - mkdir -p /kaniko/.docker
