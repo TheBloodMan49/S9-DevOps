@@ -15,6 +15,43 @@ leaks:gitleak:
     script:
       - gitleaks -v --repo-path=./ --config=gitleaks.toml
 
+build-back:
+  image: maven:3.9-eclipse-temurin-21
+  stage: build
+  script:
+    - cd backend
+    - mvn package -DskipTests
+  artifacts:
+    paths:
+      - backend/target/web2-0.0.1-SNAPSHOT.jar
+      - backend/target/
+    expire_in: 1 hour
+  cache:
+    key:
+      files:
+        - backend/pom.xml
+    paths:
+      - .m2/repository
+
+build-front:
+  image: node:24-alpine
+  stage: build
+  cache:
+    key:
+      files:
+        - frontend/package-lock.json
+    paths:
+      - frontend/node_modules/
+  script:
+    - cd frontend
+    - npm ci
+    - npm run ng build -- --configuration production
+  artifacts:
+    paths:
+      - frontend/dist/frontend/
+      - frontend/.angular/
+    expire_in: 1 hour
+
 test-front:
   image: cypress/base:22
   stage: test
@@ -60,41 +97,6 @@ test-back:
       - .m2/repository
   dependencies:
     - build-back
-
-build-back:
-  image: maven:3.9-eclipse-temurin-21
-  stage: build
-  script:
-    - cd backend
-    - mvn package -DskipTests
-  artifacts:
-    paths:
-      - backend/target/web2-0.0.1-SNAPSHOT.jar
-    expire_in: 1 hour
-  cache:
-    key:
-      files:
-        - backend/pom.xml
-    paths:
-      - .m2/repository
-
-build-front:
-  image: node:24-alpine
-  stage: build
-  cache:
-    key:
-      files:
-        - frontend/package-lock.json
-    paths:
-      - frontend/node_modules/
-  script:
-    - cd frontend
-    - npm ci
-    - npm run ng build -- --configuration production
-  artifacts:
-    paths:
-      - frontend/dist/frontend/
-    expire_in: 1 hour
 
 deploy-back:
   image:
