@@ -11,6 +11,8 @@ services:
       - ./monitor/prometheus/config/:/etc/prometheus
       - ./monitor/prometheus/data:/prometheus/data
     restart: unless-stopped
+    security_opt:
+      - label=disable
     user: "1000:1000"
 
   grafana:
@@ -22,6 +24,8 @@ services:
       - ./monitor/grafana/config:/var/lib/grafana
       - ./monitor/grafana/dashboards:/var/lib/dashboards
     restart: unless-stopped
+    security_opt:
+      - label=disable
     user: "1000:1000"
 
   cadvisor:
@@ -36,6 +40,8 @@ services:
     expose:
       - 8080
     privileged: true
+    security_opt:
+      - label=disable
     devices:
       - /dev/kmsg
 
