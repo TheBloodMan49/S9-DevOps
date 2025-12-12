@@ -16,18 +16,18 @@ This folder contains Kubernetes manifests to run the frontend and backend on a k
 ### 1. Build Docker Images
 
 ```bash
-docker build -t devops-backend:dev -f backend/Dockerfile backend
-docker build -t devops-frontend:dev -f frontend/Dockerfile frontend
+docker build -t taquin-backend:dev -f backend/Dockerfile backend
+docker build -t taquin-frontend:dev -f frontend/Dockerfile frontend
 ```
 
 ### 2a. Using k3d (Recommended for Local Dev)
 
 ```bash
-# Create cluster (if you don't have one)
-k3d cluster create mycluster --wait
+# Create cluster with port mapping for port 80
+k3d cluster create mycluster -p "80:80@loadbalancer" --wait
 
 # Load local images into the cluster
-k3d image import --cluster mycluster devops-backend:dev devops-frontend:dev
+k3d image import --cluster mycluster taquin-backend:dev taquin-frontend:dev
 
 # Apply manifests
 kubectl apply -f k8s/
@@ -39,9 +39,9 @@ Then visit: http://localhost
 
 ```bash
 # Save images and import into k3s containerd
-docker save devops-backend:dev -o devops-backend.tar
-docker save devops-frontend:dev -o devops-frontend.tar
-sudo k3s ctr images import devops-backend.tar devops-frontend.tar
+docker save taquin-backend:dev -o taquin-backend.tar
+docker save taquin-frontend:dev -o taquin-frontend.tar
+sudo k3s ctr images import taquin-backend.tar taquin-frontend.tar
 
 # Apply manifests
 kubectl apply -f k8s/
@@ -50,7 +50,7 @@ kubectl apply -f k8s/
 
 ## Notes
 
-- The manifests use images `devops-backend:dev` and `devops-frontend:dev`. Change them to a registry path if you push images to a registry.
+- The manifests use images `taquin-backend:dev` and `taquin-frontend:dev`. Change them to a registry path if you push images to a registry.
 - The ingress expects a Traefik ingress controller (k3s ships Traefik by default). If you disabled Traefik, either re-enable it or adapt `ingress.yaml` to your ingress controller.
 - If you need environment variables for the backend (DB URLs, credentials), add a `ConfigMap`/`Secret` and mount or reference them in the backend deployment.
 
@@ -67,8 +67,8 @@ kubectl get svc -n insa-devops
 kubectl get ingress -n insa-devops
 
 # View logs
-kubectl logs -n insa-devops -l app=devops-backend
-kubectl logs -n insa-devops -l app=devops-frontend
+kubectl logs -n insa-devops -l app=taquin-backend
+kubectl logs -n insa-devops -l app=taquin-frontend
 ```
 
 ## Clean Up

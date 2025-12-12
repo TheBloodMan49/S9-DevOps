@@ -1,7 +1,7 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: devops-ingress
+  name: taquin-ingress
   namespace: insa-devops
   annotations:
     kubernetes.io/ingress.class: "traefik"
@@ -11,17 +11,10 @@ spec:
   - host: localhost
     http:
       paths:
-      - path: /api
-        pathType: Prefix
-        backend:
-          service:
-            name: devops-backend
-            port:
-              number: 8080
       - path: /
         pathType: Prefix
         backend:
           service:
-            name: devops-frontend
+            name: taquin-frontend
             port:
               number: 80
