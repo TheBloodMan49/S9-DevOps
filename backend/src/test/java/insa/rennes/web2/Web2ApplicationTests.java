@@ -104,7 +104,7 @@ class Web2ApplicationTests {
 
         app.doSomethingAfterStartup();
 
-        verify(gridsRepo, times(2)).save(any(PredefinedGrid.class));
-        verify(leaderboardRepo, times(2)).save(any(Leaderboard.class));
+        verify(gridsRepo, times(3)).save(any(PredefinedGrid.class));
+        verify(leaderboardRepo, times(3)).save(any(Leaderboard.class));
     }
 }
