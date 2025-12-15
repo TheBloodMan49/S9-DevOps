@@ -117,7 +117,7 @@ deploy-back:
     - changes:
         - "backend/**/*"
         - ".gitlab-ci.yml"
-      when: always
+      when: on_success
   needs:
     - test-back
   cache:
