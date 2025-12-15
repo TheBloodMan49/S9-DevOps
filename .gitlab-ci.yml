@@ -63,6 +63,7 @@ test-front:
       - frontend/node_modules/
   script:
     - cd frontend
+    - npx cypress install
     - npx cypress run --headless
   artifacts:
     when: always
