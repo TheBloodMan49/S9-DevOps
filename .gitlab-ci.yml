@@ -62,7 +62,9 @@ test-front:
     paths:
       - frontend/node_modules/
   script:
-    - cd frontend
+    - cd backend
+    - mvn spring-boot:run &
+    - cd ../frontend
     - npx cypress install
     - npm start &
     - npx cypress run e2e
@@ -75,6 +77,7 @@ test-front:
       junit: frontend/cypress/results/*.xml
   needs:
     - build-front
+    - build-back
 
 test-back:
   image: maven:3.9-eclipse-temurin-21
