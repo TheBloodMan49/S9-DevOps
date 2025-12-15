@@ -61,20 +61,11 @@ test-front:
         - frontend/package-lock.json
     paths:
       - frontend/node_modules/
-
-  needs:
-    - build-front
-    - build-back
-
   script:
-    - java -jar backend/target/web2-0.0.1-SNAPSHOT.jar &
-    - sleep 15
     - cd frontend
     - npx cypress install
     - npm start &
-    - sleep 10
     - npx cypress run e2e
-
   artifacts:
     when: always
     paths:
@@ -82,7 +73,8 @@ test-front:
       - frontend/cypress/screenshots/
     reports:
       junit: frontend/cypress/results/*.xml
-
+  needs:
+    - build-front
 
 test-back:
   image: maven:3.9-eclipse-temurin-21
