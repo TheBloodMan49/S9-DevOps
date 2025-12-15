@@ -65,7 +65,7 @@ test-front:
     - cd frontend
     - npx cypress install
     - npm start &
-    - npx cypress run --headless e2e
+    - npx cypress run e2e
   artifacts:
     when: always
     paths:
