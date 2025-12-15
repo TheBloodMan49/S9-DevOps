@@ -148,7 +148,7 @@ deploy-front:
         - "frontend/**/*"
         - ".gitlab-ci.yml"
       when: always
-  dependencies:
+  needs:
     - test-front
   cache:
     key:
