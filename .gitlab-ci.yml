@@ -119,7 +119,7 @@ deploy-back:
         - ".gitlab-ci.yml"
       when: always
   needs:
-    - build-back
+    - test-back
   cache:
     key:
       files:
@@ -149,7 +149,7 @@ deploy-front:
         - ".gitlab-ci.yml"
       when: always
   dependencies:
-    - build-front
+    - test-front
   cache:
     key:
       files:
