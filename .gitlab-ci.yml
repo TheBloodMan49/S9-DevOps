@@ -62,8 +62,9 @@ test-front:
     paths:
       - frontend/node_modules/
   script:
+    - apt update && apt install openjdk-21-jre -y --no-install-recommends
     - cd backend
-    - mvn spring-boot:run &
+    - java -jar target/web2-0.0.1-SNAPSHOT.jar &
     - cd ../frontend
     - npx cypress install
     - npm start &
