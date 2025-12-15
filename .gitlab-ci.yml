@@ -73,6 +73,8 @@ test-front:
       - frontend/cypress/screenshots/
     reports:
       junit: frontend/cypress/results/*.xml
+  needs:
+    - build-front
 
 test-back:
   image: maven:3.9-eclipse-temurin-21
@@ -97,7 +99,7 @@ test-back:
         - backend/pom.xml
     paths:
       - .m2/repository
-  dependencies:
+  needs:
     - build-back
 
 deploy-back:
@@ -116,7 +118,7 @@ deploy-back:
         - "backend/**/*"
         - ".gitlab-ci.yml"
       when: always
-  dependencies:
+  needs:
     - build-back
   cache:
     key:
