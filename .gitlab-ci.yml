@@ -143,11 +143,11 @@ deploy-front:
         - "*.md"
         - "*.spec.ts"
         - "*/src/test/*"
-      when: never
+      when: on_success
     - changes:
         - "frontend/**/*"
         - ".gitlab-ci.yml"
-      when: always
+      when: on_success
   needs:
     - test-front
   cache:
