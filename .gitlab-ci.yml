@@ -124,6 +124,8 @@ deploy-back:
       when: on_success
   needs:
     - test-back
+  dependencies:
+    - build-back
   cache:
     key:
       files:
@@ -154,6 +156,8 @@ deploy-front:
       when: on_success
   needs:
     - test-front
+  dependencies:
+    - build-front
   cache:
     key:
       files:
