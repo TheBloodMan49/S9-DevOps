@@ -13,37 +13,7 @@ leaks:gitleak:
       entrypoint: [""]
     stage: leaks
     script:
-      - gitleaks git -v --report-path="gitleaks-report.json"
-    artifacts:
-      paths:
-        - "gitleaks-report.json"
-      expire_in: 7 days
-
-test-back:
-  image: maven:3.9-eclipse-temurin-21
-  stage: test
-  script:
-    - cd backend
-    - mvn clean test jacoco:report jacoco:check checkstyle:check spotbugs:check
-  coverage: '/Total.*?([0-9]{1,3})%/'
-  artifacts:
-    when: always
-    reports:
-      junit: backend/target/surefire-reports/TEST-*.xml
-      coverage_report:
-        coverage_format: cobertura
-        path: backend/target/site/jacoco/jacoco.xml
-    paths:
-      - backend/target/surefire-reports/
-      - backend/target/site/jacoco/
-  cache:
-    key:
-      files:
-        - backend/pom.xml
-    paths:
-      - .m2/repository
-  dependencies:
-    - build-back
+      - gitleaks git -v --config=gitleaks.toml
 
 build-back:
   image: maven:3.9-eclipse-temurin-21
@@ -82,6 +52,60 @@ build-front:
       - frontend/.angular/
     expire_in: 1 hour
 
+test-front:
+  image: cypress/base:24.12.0
+  stage: test
+  cache:
+    key:
+      files:
+        - frontend/package-lock.json
+    paths:
+      - frontend/node_modules/
+  script:
+    - apt update && apt install openjdk-21-jre -y --no-install-recommends
+    - cd backend
+    - java -jar target/web2-0.0.1-SNAPSHOT.jar &
+    - cd ../frontend
+    - npx cypress install
+    - npm start &
+    - npx cypress run e2e
+  artifacts:
+    when: always
+    paths:
+      - frontend/cypress/videos/
+      - frontend/cypress/screenshots/
+    reports:
+      junit: frontend/cypress/results/*.xml
+  needs:
+    - build-front
+    - build-back
+
+test-back:
+  image: maven:3.9-eclipse-temurin-21
+  stage: test
+  script:
+    - cd backend
+    - mvn clean test jacoco:report jacoco:check checkstyle:check spotbugs:check
+  coverage: '/Total.*?([0-9]{1,3})%/'
+  artifacts:
+    when: always
+    reports:
+      junit: backend/target/surefire-reports/TEST-*.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: backend/target/site/jacoco/jacoco.xml
+    paths:
+      - backend/target/surefire-reports/
+      - backend/target/site/jacoco/
+  cache:
+    key:
+      files:
+        - backend/pom.xml
+    paths:
+      - .m2/repository
+  needs:
+    - build-back
+
 deploy-back:
   image:
     name: gcr.io/kaniko-project/executor:v1.5.1-debug
@@ -89,6 +113,8 @@ deploy-back:
   stage: deploy
   tags: [insa]
   rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+      when: never
     - changes:
         - "*.md"
         - "*.spec.ts"
@@ -97,8 +123,9 @@ deploy-back:
     - changes:
         - "backend/**/*"
         - ".gitlab-ci.yml"
-      when: always
-  dependencies:
+      when: on_success
+  needs:
+    - test-back
     - build-back
   cache:
     key:
@@ -119,16 +146,19 @@ deploy-front:
   stage: deploy
   tags: [insa]
   rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+      when: never
     - changes:
         - "*.md"
         - "*.spec.ts"
         - "*/src/test/*"
-      when: never
+      when: on_success
     - changes:
         - "frontend/**/*"
         - ".gitlab-ci.yml"
-      when: always
-  dependencies:
+      when: on_success
+  needs:
+    - test-front
     - build-front
   cache:
     key:
