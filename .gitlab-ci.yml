@@ -113,6 +113,8 @@ deploy-back:
   stage: deploy
   tags: [insa]
   rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+      when: never
     - changes:
         - "*.md"
         - "*.spec.ts"
@@ -144,6 +146,8 @@ deploy-front:
   stage: deploy
   tags: [insa]
   rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+      when: never
     - changes:
         - "*.md"
         - "*.spec.ts"
