@@ -29,79 +29,79 @@ This project contains a full-stack Taquin game with a Spring Boot backend, Angul
 
 Required :
 
-[X] Code convention (Checkstyle)
-[X] Linting (Spotbugs)
-[X] Code coverage (unit tests)
+- [X] Code convention (Checkstyle)
+- [X] Linting (Spotbugs)
+- [X] Code coverage (unit tests)
 
 Optional :
 
-[X] Security analysis (OWASP)
-[ ] Performance tests
+- [X] Security analysis (OWASP)
+- [ ] Performance tests
 
 ### Frontend
 
 Required :
 
-[X] E2E tests (Cypress)
-[X] Code convention and linting(ESLint)
-[X] Code coverage (Cypress)
-[X] Security analysis (npm audit)
+- [X] E2E tests (Cypress)
+- [X] Code convention and linting(ESLint)
+- [X] Code coverage (Cypress)
+- [X] Security analysis (npm audit)
 
 ### CI
 
 Required :
 
-[X] Build the services on each commit
-[X] Run backend tests
+- [X] Build the services on each commit
+- [X] Run backend tests
 
 Optional :
 
-[X] Run frontend tests (Cypress)
-[X] Check for leaked secrets (Gitleaks)
+- [X] Run frontend tests (Cypress)
+- [X] Check for leaked secrets (Gitleaks)
 
 ### CD
 
 Required :
 
-[X] Dockerfiles for backend and frontend
-[X] Nginx reverse proxy for frontend to backend communication (only in Docker deployments)
-[X] On CI success, push images to GitLab Container Registry
+- [X] Dockerfiles for backend and frontend
+- [X] Nginx reverse proxy for frontend to backend communication (only in Docker deployments)
+- [X] On CI success, push images to GitLab Container Registry
 
 Optional :
 
-[X] K8s ingress for k8s deployments (using traefik)
+- [X] K8s ingress for k8s deployments (using traefik)
 
 ### Deploy
 
 Required :
 
-[X] K8s manifests for backend and frontend
+- [X] K8s manifests for backend and frontend
 
 Optional :
 
-[ ] Authentication (with keycloak or other)
-[ ] Persistent storage for the backend
-[ ] Shadow deployments
+- [ ] Authentication (with keycloak or other)
+- [ ] Persistent storage for the backend
+- [ ] Shadow deployments
 
 ### Operate
 
 Optional :
 
-[/] Canary testing (kinda possible right now using compose-prod.yml and compose.yml for latest stable vs bleeding edge images)
-[ ] A/B deployment
-[ ] Redundancy in k8s
-[ ] Chaos engineering (using litmus, chaoskube or other)
+- [/] Canary testing (kinda possible right now using compose-prod.yml and compose.yml for latest stable vs bleeding edge images)
+- [ ] A/B deployment
+- [ ] Redundancy in k8s
+- [ ] Chaos engineering (using litmus, chaoskube or other)
 
 ### Monitor
 
 Required :
 
-[X] Monitoring stack with Prometheus and Grafana in docker compose (compose-monit.yml).
+- [X] Monitoring stack with Prometheus and Grafana in docker compose (compose-monit.yml).
 
 Optional :
 
-[ ] Log processing (Loki)
-[ ] Using logged data to enhance A/B testing
+- [ ] Log processing (Loki)
+- [ ] Using logged data to enhance A/B testing
 
 ## Running with Docker Compose
 
