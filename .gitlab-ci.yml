@@ -152,7 +152,7 @@ deploy-front:
         - "*.md"
         - "*.spec.ts"
         - "*/src/test/*"
-      when: on_success
+      when: never
     - changes:
         - "frontend/**/*"
         - ".gitlab-ci.yml"
