@@ -51,7 +51,7 @@ class Web2ApplicationTests {
         List<RecordScore> scores = List.of(score1, score2);
         Mockito.when(services.getLeaderboard(1)).thenReturn(leaderboard);
 
-        mvc.perform(get("/api/v1/leaderboards/1"))
+        mvc.perform(get("/api/leaderboards/1"))
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON));
     }
@@ -61,11 +61,11 @@ class Web2ApplicationTests {
         PredefinedGrid grid = new PredefinedGrid(1, "WebDev");
         Mockito.when(services.getPredefinedGrids()).thenReturn(new PredefinedGrid[]{grid});
 
-        mvc.perform(get("/api/v1/grids"))
+        mvc.perform(get("/api/grids"))
                 .andExpect(status().isOk());
 
         Mockito.when(services.getPredefinedGrids()).thenReturn(new PredefinedGrid[]{});
-        mvc.perform(get("/api/v1/grids"))
+        mvc.perform(get("/api/grids"))
                 .andExpect(status().isNotFound());
 
         RecordScore score = new RecordScore();
@@ -74,14 +74,14 @@ class Web2ApplicationTests {
         score.setScore(50);
         Mockito.when(services.addScore(1, score)).thenReturn(score);
 
-        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/v1/score/1")
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/score/1")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"uuid\":123,\"player\":\"TestPlayer\",\"score\":50}"))
                 .andExpect(status().isOk());
 
         Mockito.when(services.addScore(2, score)).thenReturn(null);
 
-        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/v1/score/2")
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/score/2")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"uuid\":123,\"player\":\"TestPlayer\",\"score\":50}"))
                 .andExpect(status().isNotFound());

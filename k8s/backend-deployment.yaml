@@ -15,19 +15,19 @@ spec:
     spec:
       containers:
       - name: taquin-backend
-        image: taquin-backend:dev
+        image: taquin-backend:k8s
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8080
         readinessProbe:
           httpGet:
-            path: /api/v1/grids
+            path: /api/grids
             port: 8080
           initialDelaySeconds: 10
           periodSeconds: 5
         livenessProbe:
           httpGet:
-            path: /api/v1/grids
+            path: /api/grids
             port: 8080
           initialDelaySeconds: 30
           periodSeconds: 10

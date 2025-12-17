@@ -3,14 +3,19 @@ kind: Ingress
 metadata:
   name: taquin-ingress
   namespace: insa-devops
-  annotations:
-    kubernetes.io/ingress.class: "traefik"
 spec:
   ingressClassName: traefik
   rules:
   - host: localhost
     http:
       paths:
+      - path: /api
+        pathType: Prefix
+        backend:
+          service:
+            name: taquin-backend
+            port:
+              number: 8080
       - path: /
         pathType: Prefix
         backend:

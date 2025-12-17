@@ -1,0 +1,10 @@
+FROM node:24-alpine AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run ng build -- --configuration production
+
+FROM caddy:2.9.1-alpine
+COPY --from=build /app/dist/frontend/browser /var/www/html
+CMD ["caddy", "file-server", "--root", "/var/www/html", "--listen", ":80"]
