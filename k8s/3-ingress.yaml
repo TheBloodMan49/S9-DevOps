@@ -3,6 +3,8 @@ kind: Ingress
 metadata:
   name: taquin-ingress
   namespace: insa-devops
+  annotations:
+    traefik.ingress.kubernetes.io/service.sticky.cookie: "true"
 spec:
   ingressClassName: traefik
   rules:

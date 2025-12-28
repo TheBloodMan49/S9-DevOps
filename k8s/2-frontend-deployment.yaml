@@ -13,10 +13,6 @@ spec:
       labels:
         app: taquin-frontend
     spec:
-      initContainers:
-      - name: wait-for-backend
-        image: curlimages/curl:8.5.0
-        command: ['sh', '-c', 'until curl -f http://taquin-backend:8080/api/grids; do echo waiting for backend health; sleep 5; done']
       containers:
       - name: taquin-frontend
         image: taquin-frontend:k8s
@@ -37,4 +33,4 @@ spec:
   - protocol: TCP
     port: 80
     targetPort: 80
-  type: LoadBalancer
+  type: ClusterIP
