@@ -100,7 +100,7 @@ test-front:
     - cd ../frontend
     - npx cypress install
     - npm start &
-    - sleep 1 # wait a bit for the backend (the frontend is automatically waited for by cypress)
+    - sleep 10 # wait a bit for the backend (the frontend is automatically waited for by cypress)
     - npx cypress run e2e
   artifacts:
     when: always
@@ -147,6 +147,8 @@ deploy-back:
   tags: [insa]
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+      when: never
+    - if: $CI_COMMIT_REF_NAME != "main"
       when: never
     - changes:
         - "*.md"
