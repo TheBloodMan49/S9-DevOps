@@ -100,6 +100,7 @@ test-front:
     - cd ../frontend
     - npx cypress install
     - npm start &
+    - sleep 1 # wait a bit for the backend (the frontend is automatically waited for by cypress)
     - npx cypress run e2e
   artifacts:
     when: always
