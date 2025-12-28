@@ -35,11 +35,9 @@ public class Web2Application {
 
 		Leaderboard leaderboardGrid1 = new Leaderboard(1);
 		RecordScore score1 = new RecordScore();
-		score1.setUuid(666);
 		score1.setScore(25);
 		score1.setPlayer("TheBloodMan");
 		RecordScore score2 = new RecordScore();
-		score2.setUuid(999);
 		score2.setScore(37);
 		score2.setPlayer("Deleranax");
 		List<RecordScore> scores = new ArrayList<>();

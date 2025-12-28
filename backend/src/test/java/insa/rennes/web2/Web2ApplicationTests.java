@@ -41,11 +41,9 @@ class Web2ApplicationTests {
     public void testGetLeaderboard() throws Exception {
         Leaderboard leaderboard = new Leaderboard(1);
         RecordScore score1 = new RecordScore();
-        score1.setUuid(666);
         score1.setScore(25);
         score1.setPlayer("TheBloodMan");
         RecordScore score2 = new RecordScore();
-        score2.setUuid(999);
         score2.setScore(37);
         score2.setPlayer("Deleranax");
         List<RecordScore> scores = List.of(score1, score2);
@@ -69,21 +67,20 @@ class Web2ApplicationTests {
                 .andExpect(status().isNotFound());
 
         RecordScore score = new RecordScore();
-        score.setUuid(123);
         score.setPlayer("TestPlayer");
         score.setScore(50);
         Mockito.when(services.addScore(1, score)).thenReturn(score);
 
         mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/score/1")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"uuid\":123,\"player\":\"TestPlayer\",\"score\":50}"))
+                        .content("{\"player\":\"TestPlayer\",\"score\":50}"))
                 .andExpect(status().isOk());
 
         Mockito.when(services.addScore(2, score)).thenReturn(null);
 
         mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/score/2")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"uuid\":123,\"player\":\"TestPlayer\",\"score\":50}"))
+                        .content("{\"player\":\"TestPlayer\",\"score\":50}"))
                 .andExpect(status().isNotFound());
     }
 
