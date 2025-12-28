@@ -58,6 +58,8 @@ Optional :
 
 - [X] Run frontend tests (Cypress)
 - [X] Check for leaked secrets (Gitleaks)
+- [X] Run frontend security audit (npm audit)
+- [X] Run backend security audit (OWASP)
 
 ### CD
 
@@ -70,6 +72,7 @@ Required :
 Optional :
 
 - [X] K8s ingress for k8s deployments (using traefik)
+- [X] Push images only for commits on the main branch
 
 ### Deploy
 
@@ -87,7 +90,7 @@ Optional :
 
 Optional :
 
-- [/] Canary testing (kinda possible right now using compose-prod.yml and compose.yml for latest stable vs bleeding edge images)
+- [X] Canary testing (kinda possible right now using compose-prod.yml and compose.yml for latest stable vs bleeding edge images)
 - [ ] A/B deployment
 - [ ] Redundancy in k8s
 - [ ] Chaos engineering (using litmus, chaoskube or other)

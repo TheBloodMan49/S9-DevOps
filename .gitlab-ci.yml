@@ -1,5 +1,5 @@
 stages:
-  - leaks
+  - security
   - build
   - test
   - deploy
@@ -7,13 +7,43 @@ stages:
 variables:
   MAVEN_OPTS: "-Dhttps.protocols=TLSv1.2 -Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
 
-leaks:gitleak:
-    image:
-      name: "zricethezav/gitleaks:latest"
-      entrypoint: [""]
-    stage: leaks
-    script:
-      - gitleaks git -v --config=gitleaks.toml
+security-gitleaks:
+  image:
+    name: "zricethezav/gitleaks:latest"
+    entrypoint: [""]
+  stage: security
+  script:
+    - gitleaks git -v --config=gitleaks.toml
+
+security-front:
+  image: node:24-alpine
+  stage: security
+  cache:
+    key:
+      files:
+        - frontend/package-lock.json
+    paths:
+      - frontend/node_modules/
+  script:
+    - cd frontend
+    - npm audit
+  needs:
+    - security-gitleaks
+
+security-back:
+  image: maven:3.9-eclipse-temurin-21
+  stage: security
+  script:
+    - cd backend
+    - mvn org.owasp:dependency-check-maven:check -Dnvd.api.key=$CI_NVD_API_KEY
+  cache:
+    key:
+      files:
+        - backend/pom.xml
+    paths:
+      - .m2/repository
+  needs:
+    - security-gitleaks
 
 build-back:
   image: maven:3.9-eclipse-temurin-21
@@ -51,6 +81,8 @@ build-front:
       - frontend/dist/frontend/
       - frontend/.angular/
     expire_in: 1 hour
+  needs:
+    - security-front
 
 test-front:
   image: cypress/base:24.12.0
@@ -68,6 +100,7 @@ test-front:
     - cd ../frontend
     - npx cypress install
     - npm start &
+    - sleep 1 # wait a bit for the backend (the frontend is automatically waited for by cypress)
     - npx cypress run e2e
   artifacts:
     when: always
@@ -147,6 +180,8 @@ deploy-front:
   tags: [insa]
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+      when: never
+    - if: $CI_COMMIT_REF_NAME != "main"
       when: never
     - changes:
         - "*.md"
