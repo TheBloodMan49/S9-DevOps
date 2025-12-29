@@ -42,8 +42,6 @@ security-back:
         - backend/pom.xml
     paths:
       - .m2/repository
-  needs:
-    - security-gitleaks
 
 build-back:
   image: maven:3.9-eclipse-temurin-21
@@ -60,8 +58,6 @@ build-back:
     key:
       files:
         - backend/pom.xml
-    paths:
-      - .m2/repository
 
 build-front:
   image: node:24-alpine
