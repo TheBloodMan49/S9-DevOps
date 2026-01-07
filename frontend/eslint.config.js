@@ -54,6 +54,7 @@ module.exports = tseslint.config(
           style: "kebab-case",
         },
       ],
+      "@angular-eslint/no-output-on-prefix": "warn",
     },
   },
   {
