@@ -222,17 +222,6 @@ kubectl create secret docker-registry gitlab-registry-secret \
 
 **Note:** Replace the placeholders with your GitLab credentials. You can generate an access token at: https://gitlab.insa-rennes.fr/-/profile/personal_access_tokens with `read_registry` scope.
 
-**Alternative method (using existing docker credentials):**
-
-If you've already logged in with `docker login gitlab.insa-rennes.fr:5050`, you can create the secret from your docker config:
-
-```bash
-kubectl create secret generic gitlab-registry-secret \
-  --from-file=.dockerconfigjson=$HOME/.docker/config.json \
-  --type=kubernetes.io/dockerconfigjson \
-  -n insa-devops
-```
-
 3. **Deploy to Kubernetes**:
 
 ```bash
