@@ -1,5 +1,6 @@
 stages:
   - security
+  - lint
   - build
   - test
   - deploy
@@ -27,6 +28,22 @@ security-front:
   script:
     - cd frontend
     - npm audit
+
+lint-front:
+  image: node:24-alpine
+  stage: lint
+  cache:
+    key:
+      files:
+        - frontend/package-lock.json
+    paths:
+      - frontend/node_modules/
+  script:
+    - cd frontend
+    - npm ci
+    - npm run lint
+  needs:
+    - security-front
 
 security-back:
   image: maven:3.9-eclipse-temurin-21
@@ -71,7 +88,6 @@ build-front:
   script:
     - cd frontend
     - npm ci
-    - npm run lint
     - npm run ng build -- --configuration production
   artifacts:
     paths:
@@ -79,7 +95,7 @@ build-front:
       - frontend/.angular/
     expire_in: 1 hour
   needs:
-    - security-front
+    - lint-front
 
 test-front:
   image: cypress/base:24.12.0
