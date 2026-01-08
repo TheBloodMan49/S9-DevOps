@@ -26,8 +26,8 @@ export class LeaderboardPopupComponent implements OnInit {
                      private readonly stateService: StateService) {
   }
 
-  public async ngOnInit(): Promise<void> {
-    await this.initializeScoreboards();
+  public ngOnInit(): void {
+    void this.initializeScoreboards();
   }
 
   private async initializeScoreboards(): Promise<void> {

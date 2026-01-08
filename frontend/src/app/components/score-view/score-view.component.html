@@ -1,6 +1,6 @@
 <div id="hero-score">
   <div id="title">Leaderboard</div>
-  <div id="leaderboard" (click)="openLeaderboard()">
+  <div id="leaderboard" (click)="openLeaderboard()" (keydown.enter)="openLeaderboard()" (keydown.space)="openLeaderboard()" tabindex="0" role="button">
     <img src="/ranking.svg" alt="ranking" />
   </div>
   <div id="playerName">Joueur: {{playerName}}</div>

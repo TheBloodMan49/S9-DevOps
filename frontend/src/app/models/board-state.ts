@@ -6,6 +6,13 @@ interface Motif {
   id: number;
 }
 
+interface BoardStateOptions {
+  cells: Array<string>;
+  name?: string;
+  boardId?: number;
+  motifs?: Array<Motif>;
+}
+
 export class BoardState {
   private readonly cells: WritableSignal<Array<string>> = signal([]);
   private name: string;
@@ -13,11 +20,11 @@ export class BoardState {
   private readonly motifs: Array<Motif>;
   private currentMotif: number;
 
-  public constructor(cells: Array<string>, name?: string, boardId?: number, motifs?: Array<Motif>) {
-    this.cells.set(cells);
-    this.name = name ?? 'Board';
-    this.boardId = boardId ?? -1;
-    this.motifs = motifs ?? [];
+  public constructor(options: BoardStateOptions) {
+    this.cells.set(options.cells);
+    this.name = options.name ?? 'Board';
+    this.boardId = options.boardId ?? -1;
+    this.motifs = options.motifs ?? [];
     this.currentMotif = 0;
   }
 
@@ -132,11 +139,22 @@ export class BoardState {
   }
 
   public toHTML(): HTMLElement {
-    let html = document.getElementById('main-grid-container')!.cloneNode(true) as HTMLElement;
+    const element = document.getElementById('main-grid-container');
+    if (!element) {
+      throw new Error('main-grid-container not found');
+    }
+    if (!(element instanceof HTMLElement)) {
+      throw new Error('main-grid-container is not an HTMLElement');
+    }
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
+    const html = element.cloneNode(true) as HTMLElement;
     html.id = 'snapshot';
-    let els = html.getElementsByClassName('cell-img');
+    const els = html.getElementsByClassName('cell-img');
     for (let i = 0; i < els.length; i++) {
-      els.item(i)!.setAttribute('src', this.cells()[i]);
+      const item = els.item(i);
+      if (item) {
+        item.setAttribute('src', this.cells()[i]);
+      }
     }
     return html;
   }

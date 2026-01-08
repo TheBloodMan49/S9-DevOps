@@ -21,8 +21,8 @@ export class MenuViewComponent implements OnInit {
     this.playerName = 'Player 1';
   }
 
-  public async ngOnInit(): Promise<void> {
-    await this.initializePossibleBoards();
+  public ngOnInit(): void {
+    void this.initializePossibleBoards();
   }
 
   private async initializePossibleBoards(): Promise<void> {

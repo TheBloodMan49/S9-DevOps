@@ -21,9 +21,9 @@ export class BoardViewComponent implements OnInit {
     public readonly router: Router
   ){}
 
-  public async ngOnInit(): Promise<void> {
+  public ngOnInit(): void {
     if (this.stateService.getPlayer().getName() === '') {
-      await this.router.navigate(['/']);
+      void this.router.navigate(['/']);
     }
     this.bindings.undoHistory.clear();
     this.stateService.startGame();

@@ -71,6 +71,7 @@ build-front:
   script:
     - cd frontend
     - npm ci
+    - npm run lint
     - npm run ng build -- --configuration production
   artifacts:
     paths:

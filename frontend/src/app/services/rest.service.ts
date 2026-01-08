@@ -31,7 +31,12 @@ export class RestService {
   public async getPossibleBoards(): Promise<Array<BoardState>> {
     return firstValueFrom(this.http.get<Array<BoardResponse>>('/api/grids').pipe(map((ans) => {
       return ans.map((board) => {
-        return new BoardState(board.startingGrid, board.name, board.boardId, board.motifs);
+        return new BoardState({
+          cells: board.startingGrid,
+          name: board.name,
+          boardId: board.boardId,
+          motifs: board.motifs
+        });
       });
     })));
   }
@@ -46,7 +51,7 @@ export class RestService {
     })));
   }
 
-  public async postScore(boardId: number, playerName: string, score: number): Promise<void> {
+  public postScore(boardId: number, playerName: string, score: number): void {
     this.http.post(`/api/score/${boardId}`, { player: playerName, score: score }).subscribe();
   }
 }

@@ -49,12 +49,12 @@ export class StateService {
     this.currentState.move(index);
   }
 
-  public startGame() {
+  public startGame(): void {
     this.gameEnded = false;
     this.score.set(0);
   }
 
-  public endGame() {
+  public endGame(): void {
     this.restService.postScore(this.currentState.getBoardId(), this.player.getName(), this.score());
     this.endgamePopupService.openPopup();
     this.gameEnded = true;

@@ -20,7 +20,7 @@ export class MoveTile extends UndoableCommand {
     this.stateService.move(this.index);
     this.stateService.getScore().update((x) => x + 1);
     if (this.stateService.getBoard().isPatternComplete()) {
-      let curMotif = this.stateService.getBoard().nextMotif();
+      const curMotif = this.stateService.getBoard().nextMotif();
       if (curMotif === 0) {
         this.stateService.endGame();
       }
@@ -32,9 +32,7 @@ export class MoveTile extends UndoableCommand {
   }
 
   public override getVisualSnapshot(): UndoableSnapshot {
-    if (this.snapshotCache === undefined) {
-      this.snapshotCache = this.stateService.getBoard().toHTML();
-    }
+    this.snapshotCache ??= this.stateService.getBoard().toHTML();
     return this.snapshotCache;
   }
 }

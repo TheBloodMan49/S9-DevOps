@@ -1,21 +1,24 @@
 <div id="hero-grid">
   <div id="main-grid-hero">
     <div id="main-grid-container" class="grid-container">
-      <div
-        class="cell-hero"
-        *ngFor="let _ of [].constructor(16); let i = index"
-        [ngClass]="{'cell-hero-selected': cells.isPartOfPattern(i)}"
-      >
-        <img [src]="cells.getCells()()[i]" alt="" [ioClick] (clickBinder)="cellClicked(i, $event)" class="cell-img"/>
-      </div>
+      @for (item of [].constructor(16); track $index) {
+        <div
+          class="cell-hero"
+          [ngClass]="{'cell-hero-selected': cells.isPartOfPattern($index)}"
+        >
+          <img [src]="cells.getCells()()[$index]" alt="" [ioClick] (clickBinder)="cellClicked($index, $event)" class="cell-img"/>
+        </div>
+      }
     </div>
   </div>
   <div id="pattern-container">
     <div id="pattern-title">Motif à assembler : </div>
     <div id="pattern-grid" class="grid-container">
-      <div class="cell-pattern cell-hero" *ngFor="let _ of [].constructor(2); let i = index">
-        <img [src]="cells.getCurrentMotif().motif[i]" alt="" />
-      </div>
+      @for (item of [].constructor(2); track $index) {
+        <div class="cell-pattern cell-hero">
+          <img [src]="cells.getCurrentMotif().motif[$index]" alt="" />
+        </div>
+      }
     </div>
     <div id="pattern-times">x{{cells.getCurrentMotif().nbTimes}}</div>
   </div>

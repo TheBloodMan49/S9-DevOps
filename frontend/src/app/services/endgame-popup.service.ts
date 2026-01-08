@@ -18,6 +18,6 @@ export class EndgamePopupService {
 
   public closePopup(): void {
     this.dialog.closeAll();
-    this.router.navigate(['/']);
+    void this.router.navigate(['/']);
   }
 }
