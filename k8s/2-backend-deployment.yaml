@@ -13,10 +13,12 @@ spec:
       labels:
         app: taquin-backend
     spec:
+      imagePullSecrets:
+      - name: gitlab-registry-secret
       containers:
       - name: taquin-backend
-        image: taquin-backend:k8s
-        imagePullPolicy: IfNotPresent
+        image: gitlab.insa-rennes.fr:5050/devops-2025/devops_mohamed-allay_paul-gasnier_kevin-tollemer/backend:k8s
+        imagePullPolicy: Always
         ports:
         - containerPort: 8080
 

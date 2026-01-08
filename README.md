@@ -184,32 +184,62 @@ docker compose -f compose-monit.yml down
 
 ### Quick Start with k3d
 
-1. **Build local images**:
-
-```bash
-docker build -t taquin-backend:k8s -f backend/Dockerfile backend
-docker build -t taquin-frontend:k8s -f frontend/Dockerfile-k8s frontend
-```
-
-2. **Create k3d cluster with port mapping**:
+1. **Create k3d cluster with port mapping**:
 
 ```bash
 k3d cluster create mycluster -p "80:80@loadbalancer" --wait
 ```
 
-3. **Load images into the cluster**:
+2. **Create namespace and registry secret**:
+
+First, create the namespace:
 
 ```bash
-k3d image import --cluster mycluster taquin-backend:k8s taquin-frontend:k8s
+kubectl apply -f k8s/1-namespace.yaml
 ```
 
-4. **Deploy to Kubernetes**:
+Then create the secret:
+
+If you are already logged in to the GitLab registry using `docker login`, you can import your existing Docker credentials:
+
+```bash
+kubectl create secret generic gitlab-registry-secret \
+  --from-file=.dockerconfigjson=$HOME/.docker/config.json \
+  --type=kubernetes.io/dockerconfigjson \
+  -n insa-devops
+```
+
+OR you can create the secret directly inside Kubernetes:
+
+```bash
+kubectl create secret docker-registry gitlab-registry-secret \
+  --docker-server=gitlab.insa-rennes.fr:5050 \
+  --docker-username=<YOUR_USERNAME> \
+  --docker-password=<YOUR_ACCESS_TOKEN> \
+  --docker-email=<YOUR_EMAIL> \
+  -n insa-devops
+```
+
+**Note:** Replace the placeholders with your GitLab credentials. You can generate an access token at: https://gitlab.insa-rennes.fr/-/profile/personal_access_tokens with `read_registry` scope.
+
+**Alternative method (using existing docker credentials):**
+
+If you've already logged in with `docker login gitlab.insa-rennes.fr:5050`, you can create the secret from your docker config:
+
+```bash
+kubectl create secret generic gitlab-registry-secret \
+  --from-file=.dockerconfigjson=$HOME/.docker/config.json \
+  --type=kubernetes.io/dockerconfigjson \
+  -n insa-devops
+```
+
+3. **Deploy to Kubernetes**:
 
 ```bash
 kubectl apply -f k8s/
 ```
 
-5. **Access the application**:
+4. **Access the application**:
 
 Visit http://localhost
 
@@ -238,6 +268,45 @@ kubectl delete -f k8s/
 
 # Delete k3d cluster
 k3d cluster delete mycluster
+```
+
+### Troubleshooting Kubernetes Deployment
+
+**Image pull errors (ImagePullBackOff / ErrImagePull):**
+
+1. **Verify the secret was created correctly:**
+```bash
+kubectl get secret gitlab-registry-secret -n insa-devops
+kubectl describe secret gitlab-registry-secret -n insa-devops
+```
+
+2. **Test registry authentication manually:**
+```bash
+docker login gitlab.insa-rennes.fr:5050
+docker pull gitlab.insa-rennes.fr:5050/devops-2025/devops_mohamed-allay_paul-gasnier_kevin-tollemer/backend:k8s
+```
+
+3. **Verify images exist in the registry:**
+   - Visit https://gitlab.insa-rennes.fr/devops-2025/devops_mohamed-allay_paul-gasnier_kevin-tollemer/container_registry
+   - Check that `:k8s` tag exists for both frontend and backend
+   - If not, trigger CI pipeline on main branch to build images
+
+4. **Recreate the secret with correct credentials:**
+```bash
+kubectl delete secret gitlab-registry-secret -n insa-devops
+kubectl create secret docker-registry gitlab-registry-secret \
+  --docker-server=gitlab.insa-rennes.fr:5050 \
+  --docker-username=<YOUR_USERNAME> \
+  --docker-password=<YOUR_PERSONAL_ACCESS_TOKEN> \
+  --docker-email=<YOUR_EMAIL> \
+  -n insa-devops
+```
+
+**Note:** Make sure to use a Personal Access Token (not your GitLab password) with `read_registry` scope.
+
+5. **Check pod events for detailed error:**
+```bash
+kubectl describe pod -n insa-devops -l app=taquin-backend
 ```
 
 ---
