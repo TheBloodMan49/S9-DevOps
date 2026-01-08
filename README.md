@@ -59,6 +59,7 @@ Optional :
 - [X] Run frontend tests (Cypress)
 - [X] Check for leaked secrets (Gitleaks)
 - [X] Run frontend security audit (npm audit)
+- [X] Run frontend lint check (npm lint)
 - [X] Run backend security audit (OWASP)
 
 ### CD
